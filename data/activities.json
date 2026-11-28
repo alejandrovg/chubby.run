@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-27T17:14:48.290Z",
+  "fetched_at": "2026-11-28T15:58:07.936Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 0
     },
     "ytd_run_totals": {
-      "count": 12,
-      "distance": 63896,
-      "moving_time": 25961,
-      "elapsed_time": 27793,
-      "elevation_gain": 494.20000000000005
+      "count": 13,
+      "distance": 69503,
+      "moving_time": 29260,
+      "elapsed_time": 31640,
+      "elevation_gain": 584.2
     },
     "all_run_totals": {
-      "count": 239,
-      "distance": 1652286.4999999998,
-      "moving_time": 701179,
-      "elapsed_time": 692632,
-      "elevation_gain": 10031.200000000003
+      "count": 240,
+      "distance": 1657893.0999999999,
+      "moving_time": 704478,
+      "elapsed_time": 696479,
+      "elevation_gain": 10121.200000000003
     }
   },
   "aggregates": {
-    "run_count": 12,
-    "total_distance_km": 63.9,
-    "total_elevation_gain_m": 494,
-    "total_moving_time_s": 25961,
+    "run_count": 13,
+    "total_distance_km": 69.5,
+    "total_elevation_gain_m": 584,
+    "total_moving_time_s": 29260,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -73,6 +73,10 @@
       {
         "week": "2026-11-09",
         "distance_km": 5
+      },
+      {
+        "week": "2026-11-23",
+        "distance_km": 5.6
       }
     ],
     "monthly": [
@@ -96,13 +100,43 @@
       },
       {
         "month": "2026-11",
-        "distance_km": 14.8,
-        "elevation_gain_m": 0,
-        "avg_pace_min_km": 6.86
+        "distance_km": 20.4,
+        "elevation_gain_m": 90,
+        "avg_pace_min_km": 7.67
       }
     ]
   },
   "activities": [
+    {
+      "id": 21154117183,
+      "name": "Morning Run",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-11-28T12:31:05Z",
+      "start_date_local": "2026-11-28T09:31:05Z",
+      "timezone": "(GMT-04:00) America/Santiago",
+      "distance": 5606.6,
+      "moving_time": 3299,
+      "elapsed_time": 3847,
+      "total_elevation_gain": 90,
+      "average_speed": 1.699,
+      "max_speed": 3.633,
+      "average_heartrate": 139.7,
+      "max_heartrate": 171,
+      "kudos_count": 0,
+      "workout_type": null,
+      "start_latlng": [
+        -22.468795,
+        -68.484533
+      ],
+      "end_latlng": [
+        -22.508449,
+        -68.489235
+      ],
+      "map": {
+        "summary_polyline": "pqchCfz~`LtBi@XEx@Yd@SvAa@`@OrAa@l@Mp@Wb@I|Bq@rVyGjC}@fBa@t@UTMjAa@JAD?`B_@bBi@vAa@f@CNG\\OTEvEwAz@URKl@QpASfA[nBc@v@YjCq@rBm@dDy@pAe@xA]n@UlAWjBk@fCq@zBs@`EgA`ASnBo@rAYbEsAtJgCtFcBvA]tEsAXMrAYpAa@l@O~AU^IhBs@`B_@vE_B\\CPFHJXxAj@xBl@|Cb@rANZv@hAdBnBh@t@|@rAbE`In@rAL^Ll@Jr@FbAAl@Bb@\\zCRnAxBvLTdB^fBHn@l@zCjAfH~@hE"
+      }
+    },
     {
       "id": 21130020283,
       "name": "Support walk @ TSP ATA",

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-11-28T15:58:07.936Z",
+  "fetched_at": "2026-11-29T16:00:24.992Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -9,33 +9,33 @@
   },
   "lifetime_stats": {
     "recent_run_totals": {
-      "count": 4,
-      "distance": 14772.3,
-      "moving_time": 6080,
-      "elapsed_time": 6181,
-      "elevation_gain": 0,
+      "count": 6,
+      "distance": 26595.2,
+      "moving_time": 13268,
+      "elapsed_time": 14502,
+      "elevation_gain": 131,
       "achievement_count": 0
     },
     "ytd_run_totals": {
-      "count": 13,
-      "distance": 69503,
-      "moving_time": 29260,
-      "elapsed_time": 31640,
-      "elevation_gain": 584.2
+      "count": 14,
+      "distance": 75719,
+      "moving_time": 33149,
+      "elapsed_time": 36114,
+      "elevation_gain": 625.2
     },
     "all_run_totals": {
-      "count": 240,
-      "distance": 1657893.0999999999,
-      "moving_time": 704478,
-      "elapsed_time": 696479,
-      "elevation_gain": 10121.200000000003
+      "count": 241,
+      "distance": 1664109.3999999997,
+      "moving_time": 708367,
+      "elapsed_time": 700953,
+      "elevation_gain": 10162.200000000004
     }
   },
   "aggregates": {
-    "run_count": 13,
-    "total_distance_km": 69.5,
-    "total_elevation_gain_m": 584,
-    "total_moving_time_s": 29260,
+    "run_count": 14,
+    "total_distance_km": 75.7,
+    "total_elevation_gain_m": 625,
+    "total_moving_time_s": 33149,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -76,7 +76,7 @@
       },
       {
         "week": "2026-11-23",
-        "distance_km": 5.6
+        "distance_km": 11.8
       }
     ],
     "monthly": [
@@ -100,16 +100,106 @@
       },
       {
         "month": "2026-11",
-        "distance_km": 20.4,
-        "elevation_gain_m": 90,
-        "avg_pace_min_km": 7.67
+        "distance_km": 26.6,
+        "elevation_gain_m": 131,
+        "avg_pace_min_km": 8.31
       }
     ]
   },
   "activities": [
     {
+      "id": 21163621693,
+      "name": "Morning Walk",
+      "type": "Walk",
+      "sport_type": "Walk",
+      "start_date": "2026-11-29T09:49:05Z",
+      "start_date_local": "2026-11-29T06:49:05Z",
+      "timezone": "(GMT-04:00) America/Santiago",
+      "distance": 3787.8,
+      "moving_time": 2170,
+      "elapsed_time": 2763,
+      "total_elevation_gain": 64,
+      "average_speed": 1.746,
+      "max_speed": 13.02,
+      "average_heartrate": 116.6,
+      "max_heartrate": 145,
+      "kudos_count": 0,
+      "workout_type": null,
+      "start_latlng": [
+        -22.905334,
+        -68.258602
+      ],
+      "end_latlng": [
+        -22.91321,
+        -68.230196
+      ],
+      "map": {
+        "summary_polyline": "xzxjC~er_LZiAXsAn@iBj@iAlAcBxIaJfD}C~AiB`BcBh@g@LUh@c@`BgBXUl@o@h@g@v@{@JIvBmBHMd@c@`@k@r@kA^s@^iAR]\\}@^iABUJ]`@eCPq@p@qD@?BG?D@CDm@Jk@?KTg@H]D]N[XgAj@yAr@qAh@y@ROh@eAd@kALm@LwACk@De@AQGW?YEBBE?e@Ei@@WKe@@o@`@gC`AgDVwA@y@D_@Aw@Hg@Ik@A_@Fq@CUFgCCk@Ow@Sg@k@w@SQUKAEFEEDFCED_@@aBEgA?uBR"
+      }
+    },
+    {
+      "id": 21157208089,
+      "name": "TSP ATA exploring",
+      "type": "Workout",
+      "sport_type": "Workout",
+      "start_date": "2026-11-28T18:04:55Z",
+      "start_date_local": "2026-11-28T15:04:55Z",
+      "timezone": "(GMT-04:00) America/Santiago",
+      "distance": 759.8,
+      "moving_time": 462,
+      "elapsed_time": 539,
+      "total_elevation_gain": 26,
+      "average_speed": 1.645,
+      "max_speed": 3.32,
+      "average_heartrate": 124.8,
+      "max_heartrate": 145,
+      "kudos_count": 1,
+      "workout_type": null,
+      "start_latlng": [
+        -22.574151,
+        -68.559697
+      ],
+      "end_latlng": [
+        -22.572801,
+        -68.565972
+      ],
+      "map": {
+        "summary_polyline": "f}whC|~maLQl@Uf@GZ?d@Cd@DLHDMb@Ec@@MCZBv@J`@JvD"
+      }
+    },
+    {
+      "id": 21156383815,
+      "name": "TSP ATA fartlek supporting Davide",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-11-28T14:31:27Z",
+      "start_date_local": "2026-11-28T11:31:27Z",
+      "timezone": "(GMT-04:00) America/Santiago",
+      "distance": 6216.3,
+      "moving_time": 3889,
+      "elapsed_time": 4474,
+      "total_elevation_gain": 41,
+      "average_speed": 1.598,
+      "max_speed": 2.771,
+      "average_heartrate": 128.3,
+      "max_heartrate": 155,
+      "kudos_count": 2,
+      "workout_type": null,
+      "start_latlng": [
+        -22.536643,
+        -68.508647
+      ],
+      "end_latlng": [
+        -22.562887,
+        -68.556215
+      ],
+      "map": {
+        "summary_polyline": "rzphCbucaL^TtAl@hAj@VH|At@pAh@`@V~@^^TjAf@xDhBhB~@b@Nn@LvADTFfD?x@F^H\\P@BfAr@tDnC`@d@x@pAd@fAF^@`@KnAG`@_@dAGTq@zBs@rCq@~BMp@K~@@rANbALd@b@~@l@t@d@r@b@bAHb@FbABzBCbBIfAOfASh@mAzCe@dAy@|A_ArA{AlB[j@K^EZO~A_@bBQtAKzBAx@H~BFh@d@pCvAbGHp@r@jDzAnGPxAj@`D^xA`@jA|@zEh@rBN`A\\tADZf@rBBPA@bA`ElAbG\\nAVh@d@v@b@b@tAlAl@b@jBhApAjAt@z@lBhB^b@XPPTPLTZl@d@xAtANRxGlGPTn@n@nDfDlApA~AvA~B~Bh@h@\\Pd@h@jA`A|CzC~@bAdBzAhBhBdF|E`D~CLJbB~A"
+      }
+    },
+    {
       "id": 21154117183,
-      "name": "Morning Run",
+      "name": "TSP ATA morning power walk",
       "type": "Run",
       "sport_type": "Run",
       "start_date": "2026-11-28T12:31:05Z",
@@ -123,7 +213,7 @@
       "max_speed": 3.633,
       "average_heartrate": 139.7,
       "max_heartrate": 171,
-      "kudos_count": 0,
+      "kudos_count": 2,
       "workout_type": null,
       "start_latlng": [
         -22.468795,

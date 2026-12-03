@@ -256,6 +256,9 @@ button { font-family: inherit; cursor: pointer; }
 /* ---------- Map ---------- */
 .map-shell { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
 .activity-map { width: 100%; height: 480px; background: var(--chart-track); }
+/* Fallback OpenStreetMap tiles (js/map.js): mute the colourful default style
+   to match the light vector basemap, so the orange routes stand out. */
+.basemap-muted { filter: grayscale(1) brightness(1.06) contrast(0.88); }
 .map-legend {
   position: absolute; bottom: 14px; left: 14px; z-index: 400;
   background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);

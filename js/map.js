@@ -2,6 +2,70 @@
 const ChubbyMap = (() => {
   const LONDON_START = [51.4680, -0.0357]; // Blackheath — traditional London Marathon start
 
+  // Basemap: OpenFreeMap's "Positron" vector style — free, no API key, no
+  // usage limits. (CARTO's light_all raster tiles, used before, now return an
+  // "API KEY REQUIRED" watermark on every tile.) MapLibre GL renders it and is
+  // fetched only once the map draws, so it adds nothing to page load. If it
+  // can't load or the browser has no WebGL, fall back to OpenStreetMap's own
+  // raster tiles, desaturated so the orange routes stay the focus.
+  const OFM_STYLE = 'https://tiles.openfreemap.org/styles/positron';
+  const MAPLIBRE_ASSETS = [
+    { tag: 'link', rel: 'stylesheet', href: 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css', integrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK' },
+    { tag: 'script', src: 'https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js', integrity: 'sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL' },
+    { tag: 'script', src: 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js', integrity: 'sha384-tXYNKOHx4T02jMP7YYCtBxPIv1B5gaA5mcVPBzqMp6d7VzWzxJgI2aWF/nJLrQdS' },
+  ];
+  let maplibreReady = null;
+
+  function loadAsset({ tag, ...attrs }) {
+    return new Promise((resolve, reject) => {
+      const node = document.createElement(tag);
+      Object.assign(node, attrs, { crossOrigin: 'anonymous' });
+      if (tag === 'script') node.async = false;
+      node.onload = resolve;
+      node.onerror = () => reject(new Error(`could not load ${attrs.src || attrs.href}`));
+      document.head.appendChild(node);
+    });
+  }
+
+  function hasWebGL() {
+    try {
+      const canvas = document.createElement('canvas');
+      return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Scripts load in order (async=false): the Leaflet plugin needs the global
+  // `maplibregl` that the first script defines.
+  function loadMaplibre() {
+    if (!maplibreReady) maplibreReady = Promise.all(MAPLIBRE_ASSETS.map(loadAsset));
+    return maplibreReady;
+  }
+
+  function addRasterBasemap(map) {
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+      className: 'basemap-muted',
+    }).addTo(map);
+  }
+
+  function addBasemap(map) {
+    if (!hasWebGL()) {
+      addRasterBasemap(map);
+      return;
+    }
+    loadMaplibre()
+      .then(() => {
+        L.maplibreGL({ style: OFM_STYLE }).addTo(map);
+      })
+      .catch((err) => {
+        console.warn('[chubby.run] vector basemap unavailable, using OpenStreetMap tiles:', err);
+        addRasterBasemap(map);
+      });
+  }
+
   function fmtKm(m) { return (m / 1000).toFixed(1); }
   function fmtDate(iso) {
     return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -13,11 +77,8 @@ const ChubbyMap = (() => {
 
     const routed = activities.filter((a) => a.map && a.map.summary_polyline);
 
-    const map = L.map(el, { scrollWheelZoom: false });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-      maxZoom: 19,
-    }).addTo(map);
+    const map = L.map(el, { scrollWheelZoom: false, maxZoom: 19 });
+    addBasemap(map);
 
     const bounds = [];
     routed.forEach((a) => {

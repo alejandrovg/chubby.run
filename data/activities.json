@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-04T15:41:18.849Z",
+  "fetched_at": "2026-12-05T16:07:10.300Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -9,33 +9,33 @@
   },
   "lifetime_stats": {
     "recent_run_totals": {
-      "count": 5,
-      "distance": 22761.5,
-      "moving_time": 11244,
-      "elapsed_time": 12478,
+      "count": 6,
+      "distance": 29302.4,
+      "moving_time": 13648,
+      "elapsed_time": 15043,
       "elevation_gain": 131,
       "achievement_count": 0
     },
     "ytd_run_totals": {
-      "count": 14,
-      "distance": 75719,
-      "moving_time": 33149,
-      "elapsed_time": 36114,
+      "count": 15,
+      "distance": 82260,
+      "moving_time": 35553,
+      "elapsed_time": 38679,
       "elevation_gain": 625.2
     },
     "all_run_totals": {
-      "count": 241,
-      "distance": 1664109.3999999997,
-      "moving_time": 708367,
-      "elapsed_time": 700953,
+      "count": 242,
+      "distance": 1670650.2999999996,
+      "moving_time": 710771,
+      "elapsed_time": 703518,
       "elevation_gain": 10162.200000000004
     }
   },
   "aggregates": {
-    "run_count": 14,
-    "total_distance_km": 75.7,
+    "run_count": 15,
+    "total_distance_km": 82.3,
     "total_elevation_gain_m": 625,
-    "total_moving_time_s": 33149,
+    "total_moving_time_s": 35553,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -77,6 +77,10 @@
       {
         "week": "2026-11-23",
         "distance_km": 11.8
+      },
+      {
+        "week": "2026-11-30",
+        "distance_km": 6.5
       }
     ],
     "monthly": [
@@ -103,10 +107,38 @@
         "distance_km": 26.6,
         "elevation_gain_m": 131,
         "avg_pace_min_km": 8.31
+      },
+      {
+        "month": "2026-12",
+        "distance_km": 6.5,
+        "elevation_gain_m": 0,
+        "avg_pace_min_km": 6.13
       }
     ]
   },
   "activities": [
+    {
+      "id": 21230612731,
+      "name": "Lunch Run",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-04T21:22:11Z",
+      "start_date_local": "2026-12-04T13:22:11Z",
+      "timezone": "(GMT-08:00) America/Los_Angeles",
+      "distance": 6540.9,
+      "moving_time": 2404,
+      "elapsed_time": 2565,
+      "total_elevation_gain": 0,
+      "average_speed": 2.721,
+      "max_speed": 4.222,
+      "average_heartrate": 155.1,
+      "max_heartrate": 175,
+      "kudos_count": 3,
+      "workout_type": 3,
+      "start_latlng": [],
+      "end_latlng": [],
+      "map": null
+    },
     {
       "id": 21163621693,
       "name": "TSP ATA - last support push",

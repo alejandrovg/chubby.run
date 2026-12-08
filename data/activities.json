@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-07T20:31:09.458Z",
+  "fetched_at": "2026-12-08T19:19:53.770Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 0
     },
     "ytd_run_totals": {
-      "count": 15,
-      "distance": 82260,
-      "moving_time": 35553,
-      "elapsed_time": 38679,
-      "elevation_gain": 625.2
+      "count": 16,
+      "distance": 92285,
+      "moving_time": 39313,
+      "elapsed_time": 42455,
+      "elevation_gain": 703.2
     },
     "all_run_totals": {
-      "count": 242,
-      "distance": 1670650.2999999996,
-      "moving_time": 710771,
-      "elapsed_time": 703518,
-      "elevation_gain": 10162.200000000004
+      "count": 243,
+      "distance": 1680675.7999999996,
+      "moving_time": 714531,
+      "elapsed_time": 707294,
+      "elevation_gain": 10240.200000000004
     }
   },
   "aggregates": {
-    "run_count": 15,
-    "total_distance_km": 82.3,
-    "total_elevation_gain_m": 625,
-    "total_moving_time_s": 35553,
+    "run_count": 16,
+    "total_distance_km": 92.3,
+    "total_elevation_gain_m": 703,
+    "total_moving_time_s": 39313,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -81,6 +81,10 @@
       {
         "week": "2026-11-30",
         "distance_km": 6.5
+      },
+      {
+        "week": "2026-12-07",
+        "distance_km": 10
       }
     ],
     "monthly": [
@@ -110,13 +114,43 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 6.5,
-        "elevation_gain_m": 0,
-        "avg_pace_min_km": 6.13
+        "distance_km": 16.6,
+        "elevation_gain_m": 78,
+        "avg_pace_min_km": 6.2
       }
     ]
   },
   "activities": [
+    {
+      "id": 21274881353,
+      "name": "Woke up in Cabo",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-08T14:53:51Z",
+      "start_date_local": "2026-12-08T07:53:51Z",
+      "timezone": "(GMT-07:00) America/Mazatlan",
+      "distance": 10025.5,
+      "moving_time": 3760,
+      "elapsed_time": 3776,
+      "total_elevation_gain": 78,
+      "average_speed": 2.666,
+      "max_speed": 3.54,
+      "average_heartrate": 175.9,
+      "max_heartrate": 190,
+      "kudos_count": 1,
+      "workout_type": 2,
+      "start_latlng": [
+        23.067879,
+        -109.659426
+      ],
+      "end_latlng": [
+        23.048145,
+        -109.69209
+      ],
+      "map": {
+        "summary_polyline": "ynxkC|ji|SFj@C`@O`@MNQHe@Jw@GQEGGe@yAQc@m@iAwA_EY_BU_BOeCUkAi@gBJWT@NL^p@HVHb@PpBZrCb@zBv@dCdBfEX|@T`@FTVdA?|@Fv@^~A\\`ALRXXV^vB`BlCvArChAVPl@r@`@FNRFb@K^Id@Bp@HfA?|@C^JhCKz@Ad@Jt@NRN^n@x@V`@G\\]Zc@RO^MjCDl@SlBOv@SfBEbDDLRV@`@Kb@FRj@t@TPR`@FVNZJxAHP?`@Hx@l@hAJb@XX\\PJNDf@M~AOh@]`@k@\\e@Jk@HUJYZCHFLRDRKV]n@URCjAFh@Jh@RjAn@dAv@p@ZdCp@jAPZAPId@CLFTPVLd@FjCBb@BPCVOb@Gh@LJb@a@|@WNCXBnCDhBA|@F|F?pBDdGJdGE~AFfCD|E?bGDfBHj@j@dBCRGV@BRPTFRd@B`@Cb@B\\?XHl@@XBLKj@_@NuAZg@FYNq@HQ?cAPmAFgATc@A{B^CBGP?JPE`@SR?DLPxBDPFF\\BV@fAEXGd@Cd@MTCJGCYBg@I{ABUVG`AQ\\M\\GzBYd@ATGbASbDYj@BfC@f@F~BH\\N`BBdAGd@Gl@Qx@a@`AiApAq@dA[zCo@R?z@KHCJKZo@BAnEOzAOpCg@b@SPQl@OT?V|@Dn@PlAVfAJTF`@Nb@f@nDL\\f@x@l@`BZj@VZxAzBl@bA`A~Bp@x@jA~B\\z@DT\\rAX\\j@`Af@pAxAzCNVfAtAXb@Pf@GGAKKMIUuA{AaA}AeAuAcA{B[cAq@yAOg@{@yAq@aBoC}E_BgCk@cAOo@O]O[IGIMQa@Kc@e@sC"
+      }
+    },
     {
       "id": 21230612731,
       "name": "Lunch Run",

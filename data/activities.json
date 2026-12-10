@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-09T22:06:13.872Z",
+  "fetched_at": "2026-12-10T23:45:55.343Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 0
     },
     "ytd_run_totals": {
-      "count": 16,
-      "distance": 92285,
-      "moving_time": 39313,
-      "elapsed_time": 42455,
-      "elevation_gain": 703.2
+      "count": 17,
+      "distance": 97476,
+      "moving_time": 41457,
+      "elapsed_time": 44791,
+      "elevation_gain": 829.2
     },
     "all_run_totals": {
-      "count": 243,
-      "distance": 1680675.7999999996,
-      "moving_time": 714531,
-      "elapsed_time": 707294,
-      "elevation_gain": 10240.200000000004
+      "count": 244,
+      "distance": 1685866.9999999998,
+      "moving_time": 716675,
+      "elapsed_time": 709630,
+      "elevation_gain": 10366.200000000004
     }
   },
   "aggregates": {
-    "run_count": 16,
-    "total_distance_km": 92.3,
-    "total_elevation_gain_m": 703,
-    "total_moving_time_s": 39313,
+    "run_count": 17,
+    "total_distance_km": 97.5,
+    "total_elevation_gain_m": 829,
+    "total_moving_time_s": 41457,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -84,7 +84,7 @@
       },
       {
         "week": "2026-12-07",
-        "distance_km": 10
+        "distance_km": 15.2
       }
     ],
     "monthly": [
@@ -114,13 +114,43 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 16.6,
-        "elevation_gain_m": 78,
-        "avg_pace_min_km": 6.2
+        "distance_km": 21.8,
+        "elevation_gain_m": 204,
+        "avg_pace_min_km": 6.36
       }
     ]
   },
   "activities": [
+    {
+      "id": 21299495794,
+      "name": "Beach, Hills and Dunes",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-10T16:52:15Z",
+      "start_date_local": "2026-12-10T09:52:15Z",
+      "timezone": "(GMT-07:00) America/Mazatlan",
+      "distance": 5191.2,
+      "moving_time": 2144,
+      "elapsed_time": 2336,
+      "total_elevation_gain": 126,
+      "average_speed": 2.421,
+      "max_speed": 3.44,
+      "average_heartrate": 165.7,
+      "max_heartrate": 181,
+      "kudos_count": 3,
+      "workout_type": 3,
+      "start_latlng": [
+        23.067863,
+        -109.65943
+      ],
+      "end_latlng": [
+        23.067544,
+        -109.659542
+      ],
+      "map": {
+        "summary_polyline": "ioxkCvji|SLv@Eh@SX_@Tg@Le@A[SO[Mo@oAkCc@sAg@eBk@uCSuBCw@QiAMg@Qa@k@cA_@_@e@_@g@]oBcAyAiAuB{Bq@iAm@kA[u@i@iB_@}@]kAO[j@_BHe@LoBDMFGZaB?]A_@Ko@GOMq@Ak@Im@?sBDuAAa@FEhAa@ROX[`Au@v@iAPGf@q@HOn@y@L[RMVG`AH\\HRL@@CBUOYE[A[D_@L[TMPCTWb@_BdBMTELXp@RTXFd@Cb@Dh@HJLA@r@i@^OTUP[N?DKROR@DECCS?IDOLUVUf@a@T_@JCN}@D[MOA_AH[WQ_@U[OCsAbAULMBe@R?j@I~CDxAFh@\\lB@v@MjAMr@O`BU~@MVBn@`@fAXTb@THJD~@\\pAAVJXLJp@ZnA`Av@z@~AbC`@`@p@j@lAv@XTt@bAb@|@Pv@d@fFh@dDd@`B?PBPf@jAh@dATVj@lBXNXA^SFEP]@W?IYo@?I"
+      }
+    },
     {
       "id": 21274881353,
       "name": "Woke up in Cabo",

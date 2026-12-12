@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-10T23:45:55.343Z",
+  "fetched_at": "2026-12-12T00:12:05.846Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -10,10 +10,10 @@
   "lifetime_stats": {
     "recent_run_totals": {
       "count": 5,
-      "distance": 33417.3,
-      "moving_time": 15086,
-      "elapsed_time": 16396,
-      "elevation_gain": 209,
+      "distance": 33580.5,
+      "moving_time": 15496,
+      "elapsed_time": 16998,
+      "elevation_gain": 335,
       "achievement_count": 0
     },
     "ytd_run_totals": {
@@ -122,6 +122,36 @@
   },
   "activities": [
     {
+      "id": 21309624469,
+      "name": "Morning beach walk",
+      "type": "Walk",
+      "sport_type": "Walk",
+      "start_date": "2026-12-11T15:04:38Z",
+      "start_date_local": "2026-12-11T08:04:38Z",
+      "timezone": "(GMT-07:00) America/Mazatlan",
+      "distance": 1896.5,
+      "moving_time": 1725,
+      "elapsed_time": 2095,
+      "total_elevation_gain": 15.1,
+      "average_speed": 1.099,
+      "max_speed": 2.04,
+      "average_heartrate": null,
+      "max_heartrate": null,
+      "kudos_count": 0,
+      "workout_type": null,
+      "start_latlng": [
+        23.063961,
+        -109.659719
+      ],
+      "end_latlng": [
+        23.064244,
+        -109.659666
+      ],
+      "map": {
+        "summary_polyline": "ivwkCzqh|SIe@GMKk@CC@_@AKBW@m@BI?BIL?JCD?B?EBFFBHT?LFV@f@P`@D|@Cb@D^DH?RN`A?FDN?LBB@d@Hb@Dp@FLPjAFr@Nj@CBHFF\\@LABRbA@^BDAHLj@AADL?FB@?HDBFP@RHh@HVFJFXB@HXFj@Tn@Jf@LZAJ@FHHFb@JTNr@FH?JDB@RDFDVDD?DHXHJVvAEMCAG]C?CO@IAA?KCACKGEm@}BAOCCCO[{@QeAIQBCIYCAGQKk@EUGIGo@Os@EI?MSm@WoA"
+      }
+    },
+    {
       "id": 21299495794,
       "name": "Beach, Hills and Dunes",
       "type": "Run",
@@ -137,7 +167,7 @@
       "max_speed": 3.44,
       "average_heartrate": 165.7,
       "max_heartrate": 181,
-      "kudos_count": 3,
+      "kudos_count": 4,
       "workout_type": 3,
       "start_latlng": [
         23.067863,

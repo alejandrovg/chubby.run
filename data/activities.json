@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-12T00:12:05.846Z",
+  "fetched_at": "2026-12-12T22:55:43.159Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -14,28 +14,28 @@
       "moving_time": 15496,
       "elapsed_time": 16998,
       "elevation_gain": 335,
-      "achievement_count": 0
+      "achievement_count": 2
     },
     "ytd_run_totals": {
-      "count": 17,
-      "distance": 97476,
-      "moving_time": 41457,
-      "elapsed_time": 44791,
-      "elevation_gain": 829.2
+      "count": 18,
+      "distance": 105495,
+      "moving_time": 44509,
+      "elapsed_time": 48007,
+      "elevation_gain": 907.2
     },
     "all_run_totals": {
-      "count": 244,
-      "distance": 1685866.9999999998,
-      "moving_time": 716675,
-      "elapsed_time": 709630,
-      "elevation_gain": 10366.200000000004
+      "count": 245,
+      "distance": 1693885.2999999996,
+      "moving_time": 719727,
+      "elapsed_time": 712846,
+      "elevation_gain": 10444.200000000004
     }
   },
   "aggregates": {
-    "run_count": 17,
-    "total_distance_km": 97.5,
-    "total_elevation_gain_m": 829,
-    "total_moving_time_s": 41457,
+    "run_count": 18,
+    "total_distance_km": 105.5,
+    "total_elevation_gain_m": 907,
+    "total_moving_time_s": 44509,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -84,7 +84,7 @@
       },
       {
         "week": "2026-12-07",
-        "distance_km": 15.2
+        "distance_km": 23.2
       }
     ],
     "monthly": [
@@ -114,13 +114,43 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 21.8,
-        "elevation_gain_m": 204,
+        "distance_km": 29.8,
+        "elevation_gain_m": 282,
         "avg_pace_min_km": 6.36
       }
     ]
   },
   "activities": [
+    {
+      "id": 21321479121,
+      "name": "Beach to Town",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-12T14:42:22Z",
+      "start_date_local": "2026-12-12T07:42:22Z",
+      "timezone": "(GMT-07:00) America/Mazatlan",
+      "distance": 8018.3,
+      "moving_time": 3052,
+      "elapsed_time": 3216,
+      "total_elevation_gain": 78,
+      "average_speed": 2.627,
+      "max_speed": 3.875,
+      "average_heartrate": 159.1,
+      "max_heartrate": 182,
+      "kudos_count": 2,
+      "workout_type": 3,
+      "start_latlng": [
+        23.067824,
+        -109.659653
+      ],
+      "end_latlng": [
+        23.051452,
+        -109.692125
+      ],
+      "map": {
+        "summary_polyline": "qnxkChli|SAZa@t@o@ZOJAFFTPXNjCVlAhA~BZ^v@p@n@`@hA|@|EpBh@b@^`@ZHVPH\\SpA?j@JvAAn@El@HbCA^E`@Dx@`@fAZVRZZZ@p@^HZTxAtABHJPGCQEi@k@_@Sm@i@SGeAVMHENCf@?h@Ev@EdBMbASfAKjAC~@?tA@RRZ?ZKd@A@c@V_@EYWYKc@IsAI_@DaA\\Q\\YVk@r@WNKB[Fq@@]AmA[a@@CBa@~BO|ABhALdAJb@JTRp@Xh@l@t@LLhAr@d@Tj@Ll@F~AFt@?~@Mf@J|@X~AKj@?x@P`@KZCj@@pAThAf@|@r@|@b@bA`@hAZnBVXMXE^FXX\\Ld@DdDBZI\\MZDZX@F?^Q^GTa@FCDFXJ`BA|ADbA@~BH|ECrBD`E?bFBtDDvAAxFHtDA~@FjBFb@h@hBCHk@ZkA`@q@LaAXeAd@k@Pa@T_@LiARm@Ru@Ji@DgDdAg@R[Vo@tASzAWrAGp@@PCVPNPABC@GHKB?PD^E`A?`@G|@?x@G^GBDVCjAJXEz@@dAKXMnAQd@A\\O`@Ed@EdDG^I@C?WEuACc@@i@XWt@MbBOd@In@ErDCd@@bCPLBNJ`@@hA?l@GvAYp@Sh@]XYT[XU|@g@bAYhG_A|CWrBG~AObCi@XATBNGd@]?EMc@IIE?q@TUP[Pi@P_BXeEV"
+      }
+    },
     {
       "id": 21309624469,
       "name": "Morning beach walk",

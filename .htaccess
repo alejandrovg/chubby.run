@@ -22,7 +22,11 @@ RewriteRule ^\.git - [F,L]
   ExpiresByType image/png "access plus 1 month"
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 year"
+  # CSS/JS URLs carry a content hash (scripts/stamp-assets.js at deploy), so they
+  # can cache long; HTML is revalidated on every visit so new hashes are seen.
+  ExpiresByType text/html "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
   ExpiresByType application/json "access plus 0 seconds"
 </IfModule>

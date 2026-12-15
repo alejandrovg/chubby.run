@@ -5,6 +5,14 @@
 const ChubbyPredictor = (() => {
   const MARATHON_M = 42195;
   const RIEGEL_EXPONENT = 1.06;
+  // Walks are often logged in Strava as "Run" (e.g. a power walk), so a "Run"
+  // still counts as a walk if its name says so or its pace is walking pace.
+  const WALK_PACE_S_PER_KM = 9 * 60; // slower than 9:00/km (~6.7 km/h) = walking
+
+  function isWalk(a) {
+    const paceSPerKm = a.moving_time / (a.distance / 1000);
+    return /walk/i.test(a.name || '') || paceSPerKm > WALK_PACE_S_PER_KM;
+  }
 
   function fmtHMS(totalSeconds) {
     const s = Math.max(0, Math.round(totalSeconds));
@@ -89,6 +97,7 @@ const ChubbyPredictor = (() => {
     const runs = (payload.activities || [])
       .filter((a) => a.type === 'Run' || a.sport_type === 'Run')
       .filter((a) => a.distance >= 1000) // ignore very short/GPS-noise entries
+      .filter((a) => !isWalk(a))
       .sort((a, b) => new Date(b.start_date) - new Date(a.start_date))
       .slice(0, 3);
 
@@ -105,7 +114,7 @@ const ChubbyPredictor = (() => {
 
     note.textContent = runs.length === 1
       ? 'Based on your only qualifying run — more runs will sharpen this estimate.'
-      : `Averaged from your last ${runs.length} runs, projected to marathon distance (42.195 km) via Riegel's formula.`;
+      : `Averaged from your last ${runs.length} runs (walks excluded), projected to marathon distance (42.195 km) via Riegel's formula.`;
 
     buildRunList(runs, predictions);
   }

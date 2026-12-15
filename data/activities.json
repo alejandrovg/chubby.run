@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-15T02:56:15.977Z",
+  "fetched_at": "2026-12-15T03:14:05.982Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 2
     },
     "ytd_run_totals": {
-      "count": 18,
-      "distance": 105495,
-      "moving_time": 44509,
-      "elapsed_time": 48007,
+      "count": 19,
+      "distance": 108741,
+      "moving_time": 45738,
+      "elapsed_time": 49236,
       "elevation_gain": 907.2
     },
     "all_run_totals": {
-      "count": 245,
-      "distance": 1693885.2999999996,
-      "moving_time": 719727,
-      "elapsed_time": 712846,
+      "count": 246,
+      "distance": 1697131.7999999996,
+      "moving_time": 720956,
+      "elapsed_time": 714075,
       "elevation_gain": 10444.200000000004
     }
   },
   "aggregates": {
-    "run_count": 18,
-    "total_distance_km": 105.5,
+    "run_count": 19,
+    "total_distance_km": 108.7,
     "total_elevation_gain_m": 907,
-    "total_moving_time_s": 44509,
+    "total_moving_time_s": 45738,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -85,6 +85,10 @@
       {
         "week": "2026-12-07",
         "distance_km": 23.2
+      },
+      {
+        "week": "2026-12-14",
+        "distance_km": 3.2
       }
     ],
     "monthly": [
@@ -114,13 +118,35 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 29.8,
+        "distance_km": 33,
         "elevation_gain_m": 282,
-        "avg_pace_min_km": 6.36
+        "avg_pace_min_km": 6.35
       }
     ]
   },
   "activities": [
+    {
+      "id": 21349397929,
+      "name": "Runna training",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-15T02:10:17Z",
+      "start_date_local": "2026-12-14T18:10:17Z",
+      "timezone": "(GMT-08:00) America/Los_Angeles",
+      "distance": 3246.5,
+      "moving_time": 1229,
+      "elapsed_time": 1229,
+      "total_elevation_gain": 0,
+      "average_speed": 2.642,
+      "max_speed": 3.06,
+      "average_heartrate": 142.4,
+      "max_heartrate": 153,
+      "kudos_count": 0,
+      "workout_type": 3,
+      "start_latlng": [],
+      "end_latlng": [],
+      "map": null
+    },
     {
       "id": 21321479121,
       "name": "Beach to Town",

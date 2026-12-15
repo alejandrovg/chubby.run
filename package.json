@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "fetch-strava": "node scripts/fetch-strava.js",
+    "fetch-oura": "node scripts/fetch-oura.js",
+    "sync-oura": "bash scripts/sync-oura.sh",
     "serve": "node scripts/serve.js"
   },
   "dependencies": {

@@ -62,6 +62,7 @@
 
   function renderRecentActivityTable(activities) {
     const wrap = document.getElementById('recentActivityTable');
+    if (!wrap) return;
     const runsAndWalks = activities
       .filter((a) => ['Run', 'Walk'].includes(a.type) || ['Run', 'Walk'].includes(a.sport_type))
       .sort((a, b) => new Date(b.start_date) - new Date(a.start_date))
@@ -111,6 +112,7 @@
 
   function renderTimeHeatmap(activities) {
     const wrap = document.getElementById('heatmapTable');
+    if (!wrap) return; // index2.html drops the Behavior section
     const runsAndWalks = activities.filter((a) => ['Run', 'Walk'].includes(a.type) || ['Run', 'Walk'].includes(a.sport_type));
     if (!runsAndWalks.length) {
       wrap.textContent = 'No run or walk activities logged since January 2026 yet.';

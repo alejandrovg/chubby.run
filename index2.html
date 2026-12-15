@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#000000" />
+<title>Mission Control v2 — Road to London 2027 · chubby.run</title>
+<meta name="description" content="One page on the road to the 2027 TCS London Marathon: Strava training, Oura sleep, HRV and resting heart rate, travel, and what is working." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="https://www.thechubbyrunner.site/index2.html" />
+
+<link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/index2.css" />
+</head>
+<body class="v2">
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="v2-grain" aria-hidden="true"></div>
+
+<header class="v2-nav" id="v2Nav">
+  <a class="v2-brand" href="index2.html" aria-label="chubby.run — mission control v2">
+    <img src="assets/logos/logo-bnw.png" alt="" width="58" height="32" />
+    <span>chubby.run<br />Mission control</span>
+  </a>
+  <nav class="v2-links" id="v2Links" aria-label="Sections">
+    <a href="#briefing">Briefing</a>
+    <a href="#telemetry">Telemetry</a>
+    <a href="#projection">Projection</a>
+    <a href="#lab">Lab</a>
+    <a href="#travel">Travel</a>
+    <a href="#signals">Signals</a>
+    <a href="#map">Map</a>
+    <a href="#trends">Trends</a>
+    <a href="#log">Log</a>
+  </nav>
+  <button class="v2-toggle" id="v2Toggle" aria-label="Menu" aria-expanded="false" aria-controls="v2Links"><span></span><span></span></button>
+</header>
+
+<main id="main">
+
+  <!-- HERO + COUNTER -->
+  <section class="v2-hero" id="top">
+    <div class="v2-rings" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <div class="v2-hero-inner">
+      <img src="assets/logos/banner.png" alt="chubby.run" class="v2-banner" width="560" height="98" />
+      <p class="v2-eyebrow" data-hero>
+        <span>[ Mission control v2 ]</span><span class="sep">/</span><span>Home base — Maple Valley, WA</span><span class="sep">/</span><span>Strava × Oura</span>
+      </p>
+      <h1 class="v2-title" aria-label="Road to London 2027">
+        <span class="line"><span>Road to</span></span>
+        <span class="line"><span class="accent">London</span></span>
+        <span class="line"><span>2027</span></span>
+      </h1>
+
+      <div class="v2-hero-grid">
+        <div class="v2-hero-cell">
+          <span class="v2-k">Countdown to the start line · TCS London Marathon · 25 Apr 2027</span>
+          <div class="v2-countdown" id="countdown" aria-live="off">
+            <div><b id="cdDays">–</b><small>days</small></div>
+            <div><b id="cdHours">–</b><small>hrs</small></div>
+            <div><b id="cdMins">–</b><small>min</small></div>
+            <div><b id="cdSecs">–</b><small>sec</small></div>
+          </div>
+          <p style="margin:0">
+            <span class="v2-status"><span class="cc-status-dot" id="statusDot"></span>Strava · synced <span id="lastSynced">—</span></span>
+            <span class="v2-status"><span class="cc-status-dot" id="ouraDot"></span>Oura · synced <span id="ouraSynced">—</span></span>
+          </p>
+        </div>
+        <div class="v2-hero-cell">
+          <span class="v2-k">Today's call · <span id="verdictDay">—</span></span>
+          <div class="v2-verdict" id="verdict" data-key="unknown" aria-live="polite">
+            <div class="v2-verdict-label"><i aria-hidden="true"></i><span id="verdictLabel">Loading vitals…</span></div>
+            <p id="verdictAdvice">Reading last night's Oura data and this week's training load.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="v2-marquee" aria-hidden="true">
+    <div class="v2-marquee-track" id="ticker">
+      <span>Every mile <i>✳</i> Every metric <i>✳</i> One screen <i>✳</i> Road to London <i>✳</i></span>
+      <span>Every mile <i>✳</i> Every metric <i>✳</i> One screen <i>✳</i> Road to London <i>✳</i></span>
+    </div>
+  </div>
+
+  <!-- 01 BRIEFING -->
+  <section class="v2-section" id="briefing">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>01</b> — Morning briefing ]</span>
+        <h2 class="v2-h2" data-reveal>Last night,<br /><span class="muted">in numbers.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal id="briefingLead">Oura vitals against your own rolling 28-day baseline. Nights are filed under the day you woke up.</p>
+    </div>
+    <div class="v2-grid v2-grid--5" id="vitals" data-reveal></div>
+    <p class="v2-sub" data-reveal><span>What looks off</span><span id="alertsMeta"></span></p>
+    <ul class="v2-alerts" id="alerts" data-reveal></ul>
+  </section>
+
+  <!-- 02 TELEMETRY -->
+  <section class="v2-section" id="telemetry">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>02</b> — Run &amp; walk telemetry ]</span>
+        <h2 class="v2-h2" data-reveal>Every mile<br /><span class="muted">logged.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>Every run and walk since January 2026, straight from Strava and refreshed daily.</p>
+    </div>
+    <div class="stat-row" id="dashStatRow" aria-live="polite" data-reveal>
+      <div class="stat-tile"><span class="stat-value" id="dashRunCount">–</span><span class="stat-label">runs logged</span></div>
+      <div class="stat-tile"><span class="stat-value" id="dashRunDistance">–</span><span class="stat-label">km run</span></div>
+      <div class="stat-tile"><span class="stat-value" id="dashRunPace">–</span><span class="stat-label">avg run pace</span></div>
+      <div class="stat-tile"><span class="stat-value" id="dashWalkCount">–</span><span class="stat-label">walks logged</span></div>
+      <div class="stat-tile"><span class="stat-value" id="dashWalkDistance">–</span><span class="stat-label">km walked</span></div>
+      <div class="stat-tile"><span class="stat-value" id="dashWalkPace">–</span><span class="stat-label">avg walk pace</span></div>
+    </div>
+  </section>
+
+  <!-- 03 PROJECTION -->
+  <section class="v2-section" id="projection">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>03</b> — Marathon projection ]</span>
+        <h2 class="v2-h2" data-reveal>The finish<br /><span class="muted">line, today.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>Riegel's projection from your last three runs, next to what the build still has to cover before London.</p>
+    </div>
+    <div class="v2-grid" data-reveal>
+      <figure class="predictor-card" id="predictorCard">
+        <figcaption>
+          <h3>Predicted marathon finish</h3>
+          <span class="predictor-tag">Riegel's formula</span>
+        </figcaption>
+        <div class="predictor-time" id="predictorTime" aria-live="polite">--:--:--</div>
+        <p class="predictor-note" id="predictorNote">Waiting for recent runs since January 2026…</p>
+        <ul class="predictor-runs" id="predictorRuns"></ul>
+      </figure>
+    </div>
+    <div class="v2-kpis" id="raceKpis" data-reveal style="margin-top:1px"></div>
+    <div class="v2-grid v2-grid--2" data-reveal style="border-top:0">
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Long-run ladder</h3><button class="table-toggle" data-target="raceLongTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Longest run each week, against a reference ramp to 32 km three weeks out.</p>
+        <div class="v2-legend"><span><i class="bar" style="background:var(--s-orange)"></i>Longest run</span><span><i class="dash"></i>Reference ramp</span></div>
+        <div class="pc-mount" id="raceLongMount"></div>
+        <div class="chart-table-wrap" id="raceLongTable" hidden></div>
+      </div>
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Weekly running volume</h3><button class="table-toggle" data-target="raceWeeklyTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Kilometres run per week (walks excluded), against a reference ramp to 50 km/week at the peak.</p>
+        <div class="v2-legend"><span><i class="bar" style="background:var(--s-blue)"></i>Km run</span><span><i class="dash"></i>Reference ramp</span></div>
+        <div class="pc-mount" id="raceWeeklyMount"></div>
+        <div class="chart-table-wrap" id="raceWeeklyTable" hidden></div>
+      </div>
+    </div>
+    <p class="v2-note" data-reveal>The ramps are a guide, not a coach's plan. They assume a peak long run of 32 km and about 50 km/week three weeks before race day, then a three-week taper. Use them to see the size of the gap.</p>
+  </section>
+
+  <!-- 04 LAB -->
+  <section class="v2-section" id="lab">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>04</b> — Performance lab ]</span>
+        <h2 class="v2-h2" data-reveal>Load vs.<br /><span class="muted">recovery.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>Strava tells us what you did; Oura tells us what it cost. Shaded days are days away from Maple Valley.</p>
+    </div>
+
+    <div class="v2-filter" data-reveal>
+      <span class="v2-k">Range</span>
+      <div class="v2-seg" id="rangeSeg" role="group" aria-label="Date range for the lab charts">
+        <button type="button" data-range="30">30 days</button>
+        <button type="button" data-range="90" aria-pressed="true">90 days</button>
+        <button type="button" data-range="180">6 months</button>
+        <button type="button" data-range="all">All</button>
+      </div>
+    </div>
+
+    <div class="v2-kpis" id="loadKpis" data-reveal></div>
+    <div class="v2-grid v2-grid--2" data-reveal style="border-top:0">
+      <div class="v2-card v2-card--wide">
+        <div class="v2-card-head"><h3>Fitness, fatigue &amp; form</h3><button class="table-toggle" data-target="loadTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Daily training load (Banister TRIMP from heart rate) smoothed into fitness (42-day) and fatigue (7-day). Form = yesterday's fitness − fatigue.</p>
+        <div class="v2-legend"><span><i style="background:var(--s-blue)"></i>Fitness (CTL)</span><span><i style="background:var(--s-orange)"></i>Fatigue (ATL)</span><span><i class="bar" style="background:var(--s-blue)"></i>Form: fresh</span><span><i class="bar" style="background:var(--s-orange)"></i>Form: loaded</span></div>
+        <div class="pc-mount" id="loadMount"></div>
+        <div class="pc-mount" id="formMount"></div>
+        <div class="chart-table-wrap" id="loadTable" hidden></div>
+      </div>
+
+      <div class="v2-card v2-card--wide">
+        <div class="v2-card-head"><h3>HRV &amp; resting heart rate</h3><button class="table-toggle" data-target="vitalsTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Nightly average HRV and lowest overnight heart rate, each against your own baseline band (28-day mean ± 1 SD). HRV up and resting HR down means you're adapting.</p>
+        <div class="v2-legend"><span><i style="background:var(--s-blue)"></i>HRV (ms)</span><span><i style="background:var(--s-orange)"></i>Resting HR (bpm)</span><span><i class="band"></i>Baseline ± 1 SD</span><span><i class="bar" style="background:#cfcfcb"></i>Away from home</span></div>
+        <div class="pc-mount" id="hrvMount"></div>
+        <div class="pc-mount" id="rhrMount"></div>
+        <div class="pc-mount" id="vitalsStrip"></div>
+        <div class="chart-table-wrap" id="vitalsTable" hidden></div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Sleep</h3><button class="table-toggle" data-target="sleepTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Hours asleep per night (main sleep, naps excluded), with the 7-hour line.</p>
+        <div class="pc-mount" id="sleepMount"></div>
+        <div class="chart-table-wrap" id="sleepTable" hidden></div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Recovery index</h3><button class="table-toggle" data-target="recoveryTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">0.35·z(HRV) − 0.30·z(resting HR) + 0.25·z(sleep) − 0.10·z(load ratio), each against your 28-day baseline. Above 0 means better than usual.</p>
+        <div class="pc-mount" id="recoveryMount"></div>
+        <div class="chart-table-wrap" id="recoveryTable" hidden></div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Oura readiness</h3><button class="table-toggle" data-target="readyTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Oura's own readiness score, kept as a comparison for the transparent recovery index.</p>
+        <div class="pc-mount" id="readyMount"></div>
+        <div class="chart-table-wrap" id="readyTable" hidden></div>
+      </div>
+
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Aerobic efficiency</h3><button class="table-toggle" data-target="effTable" aria-expanded="false">View as table</button></div>
+        <p class="v2-cap">Efficiency factor = metres per minute ÷ average HR, for runs with heart rate. Rising means more speed for the same heartbeat.</p>
+        <div class="v2-legend"><span><i class="dot" style="background:var(--s-aqua)"></i>Run</span><span><i style="background:var(--s-gray)"></i>Trend</span></div>
+        <div class="pc-mount" id="effMount"></div>
+        <div class="chart-table-wrap" id="effTable" hidden></div>
+      </div>
+    </div>
+    <p class="v2-note" data-reveal id="labNote"></p>
+  </section>
+
+  <!-- 05 TRAVEL -->
+  <section class="v2-section" id="travel">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>05</b> — Travel &amp; home base ]</span>
+        <h2 class="v2-h2" data-reveal>On the<br /><span class="muted">road.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal id="travelLead">Trips come from Strava GPS and time zones plus the time zone your ring woke up in. Home base is Maple Valley, WA.</p>
+    </div>
+    <div class="v2-kpis" id="travelKpis" data-reveal></div>
+    <div class="v2-grid" data-reveal style="border-top:0">
+      <div class="v2-card">
+        <div class="v2-card-head"><h3>Home vs away vs jet lag</h3></div>
+        <p class="v2-cap">Average per night. "Jet lag" = the first three nights after a time-zone jump of 2h or more, in either direction.</p>
+        <div style="overflow-x:auto"><table class="v2-cmp" id="homeAway"></table></div>
+      </div>
+    </div>
+    <p class="v2-sub" data-reveal><span>Trips</span><span id="tripsMeta"></span></p>
+    <div class="v2-trips" id="trips" data-reveal></div>
+  </section>
+
+  <!-- 06 SIGNALS -->
+  <section class="v2-section" id="signals">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>06</b> — Signals ]</span>
+        <h2 class="v2-h2" data-reveal>What's working.<br /><span class="muted">What's not.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>Each effect compares the next night's vitals across two groups of days. "Clear" means it stands out from day-to-day noise (Welch t ≥ 2, n ≥ 8). These are associations, not proof.</p>
+    </div>
+    <div class="v2-signals" data-reveal>
+      <section class="working"><h3><i aria-hidden="true"></i>Working</h3><ul class="v2-ins" id="working"></ul></section>
+      <section class="hurting"><h3><i aria-hidden="true"></i>Hurting</h3><ul class="v2-ins" id="hurting"></ul></section>
+    </div>
+    <details class="v2-unclear" data-reveal><summary id="unclearSummary">No clear signal yet</summary><ul id="unclear"></ul></details>
+
+    <p class="v2-sub" data-reveal><span>Today's driver → tonight's vitals · correlation (r)</span><span id="matrixMeta"></span></p>
+    <div class="v2-card" data-reveal style="border:1px solid var(--line)">
+      <div style="overflow-x:auto"><table class="v2-matrix" id="matrix"></table></div>
+      <div class="v2-scale"><span>Hurts</span><i aria-hidden="true"></i><span>Helps</span><span style="margin-left:auto">Colour = direction for recovery · number = Pearson r · n ≈ nights</span></div>
+    </div>
+  </section>
+
+  <!-- 07 MAP -->
+  <section class="v2-section" id="map">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>07</b> — Activity map — all activity types ]</span>
+        <h2 class="v2-h2" data-reveal>Where the<br /><span class="muted">miles went.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>Every GPS route from 2026, plus the London start line in Blackheath.</p>
+    </div>
+    <div class="map-shell" data-reveal>
+      <div id="activityMap" class="activity-map" role="application" aria-label="Interactive map of all training activities"></div>
+      <div class="map-legend">
+        <span class="map-legend-item"><i class="map-legend-swatch"></i>Activity route</span>
+        <span class="map-legend-item map-legend-goal"><i class="map-legend-swatch"></i>London Marathon 2027 start</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 TRENDS -->
+  <section class="v2-section" id="trends">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>08</b> — Trends ]</span>
+        <h2 class="v2-h2" data-reveal>The long<br /><span class="muted">view.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>Weekly and monthly running totals since January.</p>
+    </div>
+    <div class="charts-grid" data-reveal>
+      <figure class="chart-card chart-card--wide" id="weeklyChartCard">
+        <figcaption><h3>Weekly distance</h3><button class="table-toggle" data-target="weeklyChartTable" aria-expanded="false">View as table</button></figcaption>
+        <div class="chart-mount" id="weeklyChartMount"></div>
+        <div class="chart-table-wrap" id="weeklyChartTable" hidden></div>
+      </figure>
+      <figure class="chart-card" id="progressChartCard">
+        <figcaption><h3>Cumulative distance</h3><button class="table-toggle" data-target="progressChartTable" aria-expanded="false">View as table</button></figcaption>
+        <div class="chart-mount" id="progressChartMount"></div>
+        <div class="chart-table-wrap" id="progressChartTable" hidden></div>
+      </figure>
+      <figure class="chart-card" id="elevationChartCard">
+        <figcaption><h3>Monthly elevation gain</h3><button class="table-toggle" data-target="elevationChartTable" aria-expanded="false">View as table</button></figcaption>
+        <div class="chart-mount" id="elevationChartMount"></div>
+        <div class="chart-table-wrap" id="elevationChartTable" hidden></div>
+      </figure>
+      <figure class="chart-card chart-card--wide" id="paceChartCard">
+        <figcaption><h3>Average pace trend</h3><button class="table-toggle" data-target="paceChartTable" aria-expanded="false">View as table</button></figcaption>
+        <div class="chart-mount" id="paceChartMount"></div>
+        <div class="chart-table-wrap" id="paceChartTable" hidden></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 09 LOG -->
+  <section class="v2-section" id="log">
+    <div class="v2-head">
+      <div>
+        <span class="v2-tag" data-reveal>[ <b>09</b> — Activity log ]</span>
+        <h2 class="v2-h2" data-reveal>Recent<br /><span class="muted">sessions.</span></h2>
+      </div>
+      <p class="v2-lead" data-reveal>The latest 15 runs and walks.</p>
+    </div>
+    <figure class="chart-card" id="recentActivityCard" data-reveal style="margin:0;border:1px solid var(--line)">
+      <div class="chart-table-wrap" id="recentActivityTable"></div>
+    </figure>
+  </section>
+
+  <div class="v2-refresh">
+    <button class="cc-refresh-btn" id="refreshBtn" type="button"><span class="cc-refresh-icon" aria-hidden="true"></span>Refresh Strava data</button>
+    <p class="cc-refresh-status" id="refreshStatus">Triggers a full Strava re-sync and redeploy (1–2 minutes). Oura syncs from the Mac mini twice a day.</p>
+  </div>
+</main>
+
+<footer class="v2-footer">
+  <div class="v2-footer-top">
+    <div class="v2-footer-marks">
+      <img src="assets/logos/logo-bnw.png" alt="chubby.run" width="96" height="53" />
+      <img src="assets/icons/urc-mark-white.png" alt="Unofficial Running Club" width="48" height="48" />
+    </div>
+    <p class="v2-footer-tag">Run together · Stay unofficial<br />One line: London, 25.04.2027</p>
+    <nav class="v2-footer-links" aria-label="Footer">
+      <a href="index.html">Mission control v1</a>
+      <a href="dashboards.html">Dashboards</a>
+      <a href="https://unofficialrunningclub.com/" target="_blank" rel="noopener">Unofficial Running Club ↗</a>
+    </nav>
+  </div>
+  <div class="v2-footer-bottom">
+    <span>Data: Strava API (daily) · Oura API v2. Not medical advice.</span>
+    <span>Not affiliated with Strava, Oura or the TCS London Marathon.</span>
+  </div>
+</footer>
+
+<script>document.documentElement.classList.remove('no-js');</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/polyline.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/map.js"></script>
+<script src="js/predictor.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/command-center.js"></script>
+<script src="js/perf-model.js"></script>
+<script src="js/perf-charts.js"></script>
+<script src="js/performance.js"></script>
+</body>
+</html>

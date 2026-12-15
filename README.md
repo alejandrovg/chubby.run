@@ -74,6 +74,38 @@ local cron entry:
 0 7 * * * cd /path/to/chubby.run && npm run fetch-strava
 ```
 
+## Mission Control v2 (`index2.html`) and Oura data
+
+`index2.html` keeps Mission Control's countdown, telemetry, marathon projection,
+map, trends and activity log, and adds a performance lab that reads
+`data/oura.json` next to the Strava data:
+
+```
+js/perf-model.js     Training load (TRIMP, fitness/fatigue/form), 28-day baselines,
+                     recovery index, travel detection, insights. Pure functions; also
+                     loads in Node for checks.
+js/perf-charts.js    SVG charts with crosshair tooltips and table views
+js/performance.js    Renders the new sections
+css/index2.css       v2 design layer on top of css/styles.css
+scripts/fetch-oura.js  Pulls Oura API v2 data, writes data/oura.json
+scripts/sync-oura.sh   Fetch + commit + push from a private clone (~/.chubby-run-sync)
+```
+
+Oura refresh tokens are single-use and shared with the local Oura MCP server
+(`~/.oura-mcp/credentials.json`), so the Oura sync runs on the Mac, not in
+GitHub Actions:
+
+```bash
+npm run fetch-oura                    # refresh data/oura.json in this working copy
+npm run sync-oura                     # fetch, commit and push from ~/.chubby-run-sync
+bash scripts/sync-oura.sh --install   # run the sync at 09:15 and 21:15 daily (launchd)
+bash scripts/sync-oura.sh --uninstall
+```
+
+A push that changes `data/oura.json` triggers the refresh workflow, which also
+refreshes Strava and deploys. Log: `~/Library/Logs/chubby-run-oura-sync.log`.
+Note that `data/oura.json` is served publicly, like `data/activities.json`.
+
 ## Deploying
 
 The site is fully static (`index.html` + `css/` + `js/` + `assets/` + `data/`)

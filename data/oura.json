@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-16T05:15:07.614Z",
+  "fetched_at": "2026-12-16T17:15:11.768Z",
   "source": "Oura API v2",
   "timezone": "America/Los_Angeles",
   "start": "2025-11-01",
-  "end": "2026-12-16",
+  "end": "2026-12-17",
   "tags": [
     {
       "day": "2026-01-31",
@@ -403,6 +403,7 @@
     {"day":"2026-12-12","sleep_s":26910,"bed_s":31170,"eff":86,"deep_s":3750,"rem_s":7170,"light_s":15990,"awake_s":4260,"latency_s":1560,"restless":126,"hr_avg":63.9,"hr_low":59,"hrv":17,"breath":14.5,"bed_start":"22:34","bed_end":"07:13","tz":-420,"nap_s":480,"sleep_score":83,"readiness":89,"temp_dev":0.11,"temp_trend":0.21,"rc":{"activity_balance":59,"body_temperature":96,"hrv_balance":87,"previous_day_activity":89,"previous_night":91,"recovery_index":54,"resting_heart_rate":93,"sleep_balance":100,"sleep_regularity":75},"activity_score":85,"steps":22986,"active_cal":1109,"high_s":2880,"med_s":3120,"low_s":20520,"sedentary_s":16560,"stress":"normal","stress_s":6300,"recovery_s":900,"resilience":"strong","spo2":null,"bdi":1},
     {"day":"2026-12-13","activity_score":83,"steps":0,"active_cal":0,"high_s":0,"med_s":0,"low_s":0,"sedentary_s":1680,"stress":null,"stress_s":900,"recovery_s":0},
     {"day":"2026-12-14","sleep_s":26820,"bed_s":32610,"eff":82,"deep_s":4920,"rem_s":7590,"light_s":14310,"awake_s":5790,"latency_s":1230,"restless":97,"hr_avg":61,"hr_low":57,"hrv":17,"breath":14.3,"bed_start":"23:49","bed_end":"08:53","tz":-480,"sleep_score":86,"readiness":92,"temp_dev":-0.2,"temp_trend":0.05,"rc":{"activity_balance":52,"body_temperature":98,"hrv_balance":87,"previous_day_activity":null,"previous_night":98,"recovery_index":100,"resting_heart_rate":84,"sleep_balance":99,"sleep_regularity":77},"activity_score":87,"steps":6776,"active_cal":481,"high_s":1380,"med_s":720,"low_s":10380,"sedentary_s":29760,"stress":"normal","stress_s":1800,"recovery_s":3600,"resilience":"strong","spo2":95.7,"bdi":0,"vascular_age":40},
-    {"day":"2026-12-15","sleep_s":27690,"bed_s":33120,"eff":84,"deep_s":3300,"rem_s":6900,"light_s":17490,"awake_s":5430,"latency_s":1350,"restless":122,"hr_avg":66.1,"hr_low":62,"hrv":18,"breath":15.1,"bed_start":"22:35","bed_end":"07:47","tz":-480,"sleep_score":85,"readiness":88,"temp_dev":-0.05,"temp_trend":0.08,"rc":{"activity_balance":38,"body_temperature":100,"hrv_balance":88,"previous_day_activity":69,"previous_night":96,"recovery_index":100,"resting_heart_rate":100,"sleep_balance":100,"sleep_regularity":79},"activity_score":77,"steps":2247,"active_cal":116,"high_s":60,"med_s":180,"low_s":6900,"sedentary_s":32520,"stress":"restored","stress_s":900,"recovery_s":9000,"resilience":"strong","spo2":97.9,"bdi":0,"vascular_age":41}
+    {"day":"2026-12-15","sleep_s":27690,"bed_s":33120,"eff":84,"deep_s":3300,"rem_s":6900,"light_s":17490,"awake_s":5430,"latency_s":1350,"restless":122,"hr_avg":66.1,"hr_low":62,"hrv":18,"breath":15.1,"bed_start":"22:35","bed_end":"07:47","tz":-480,"sleep_score":85,"readiness":88,"temp_dev":-0.05,"temp_trend":0.08,"rc":{"activity_balance":38,"body_temperature":100,"hrv_balance":88,"previous_day_activity":69,"previous_night":96,"recovery_index":100,"resting_heart_rate":100,"sleep_balance":100,"sleep_regularity":79},"activity_score":79,"steps":2391,"active_cal":125,"high_s":60,"med_s":180,"low_s":7740,"sedentary_s":35700,"stress":"restored","stress_s":1800,"recovery_s":9900,"resilience":"strong","spo2":97.9,"bdi":0,"vascular_age":41},
+    {"day":"2026-12-16","sleep_s":24120,"bed_s":27990,"eff":86,"deep_s":4590,"rem_s":7170,"light_s":12360,"awake_s":3870,"latency_s":1170,"restless":109,"hr_avg":65.1,"hr_low":61,"hrv":19,"breath":14.8,"bed_start":"00:21","bed_end":"08:07","tz":-480,"sleep_score":84,"readiness":91,"temp_dev":-0.03,"temp_trend":-0.01,"rc":{"activity_balance":52,"body_temperature":100,"hrv_balance":88,"previous_day_activity":84,"previous_night":93,"recovery_index":84,"resting_heart_rate":100,"sleep_balance":95,"sleep_regularity":80},"activity_score":81,"steps":133,"active_cal":11,"high_s":0,"med_s":0,"low_s":840,"sedentary_s":960,"stress":null,"stress_s":0,"recovery_s":0,"spo2":97.1,"bdi":0,"vascular_age":39}
   ]
 }

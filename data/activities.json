@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-16T17:47:18.431Z",
+  "fetched_at": "2026-12-17T05:15:32.652Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 2
     },
     "ytd_run_totals": {
-      "count": 19,
-      "distance": 108741,
-      "moving_time": 45738,
-      "elapsed_time": 49236,
+      "count": 20,
+      "distance": 113972,
+      "moving_time": 47559,
+      "elapsed_time": 51057,
       "elevation_gain": 907.2
     },
     "all_run_totals": {
-      "count": 246,
-      "distance": 1697131.7999999996,
-      "moving_time": 720956,
-      "elapsed_time": 714075,
+      "count": 247,
+      "distance": 1702362.1999999995,
+      "moving_time": 722777,
+      "elapsed_time": 715896,
       "elevation_gain": 10444.200000000004
     }
   },
   "aggregates": {
-    "run_count": 19,
-    "total_distance_km": 108.7,
+    "run_count": 20,
+    "total_distance_km": 114,
     "total_elevation_gain_m": 907,
-    "total_moving_time_s": 45738,
+    "total_moving_time_s": 47559,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -88,7 +88,7 @@
       },
       {
         "week": "2026-12-14",
-        "distance_km": 3.2
+        "distance_km": 8.5
       }
     ],
     "monthly": [
@@ -118,13 +118,35 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 33,
+        "distance_km": 38.3,
         "elevation_gain_m": 282,
-        "avg_pace_min_km": 6.35
+        "avg_pace_min_km": 6.28
       }
     ]
   },
   "activities": [
+    {
+      "id": 21371534429,
+      "name": "Treadmill Push // Runna",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-16T22:14:42Z",
+      "start_date_local": "2026-12-16T14:14:42Z",
+      "timezone": "(GMT-08:00) America/Los_Angeles",
+      "distance": 5230.4,
+      "moving_time": 1821,
+      "elapsed_time": 1821,
+      "total_elevation_gain": 0,
+      "average_speed": 2.872,
+      "max_speed": 3.638,
+      "average_heartrate": 152.5,
+      "max_heartrate": 168,
+      "kudos_count": 2,
+      "workout_type": 3,
+      "start_latlng": [],
+      "end_latlng": [],
+      "map": null
+    },
     {
       "id": 21349397929,
       "name": "Runna training",

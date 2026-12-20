@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-20T05:15:08.109Z",
+  "fetched_at": "2026-12-20T17:15:08.421Z",
   "source": "Oura API v2",
   "timezone": "America/Los_Angeles",
   "start": "2025-11-01",
-  "end": "2026-12-20",
+  "end": "2026-12-21",
   "tags": [
     {
       "day": "2026-01-31",
@@ -407,6 +407,7 @@
     {"day":"2026-12-16","sleep_s":24120,"bed_s":27990,"eff":86,"deep_s":4590,"rem_s":7170,"light_s":12360,"awake_s":3870,"latency_s":1170,"restless":109,"hr_avg":65.1,"hr_low":61,"hrv":19,"breath":14.8,"bed_start":"00:21","bed_end":"08:07","tz":-480,"sleep_score":84,"readiness":91,"temp_dev":-0.03,"temp_trend":-0.01,"rc":{"activity_balance":52,"body_temperature":100,"hrv_balance":88,"previous_day_activity":84,"previous_night":93,"recovery_index":84,"resting_heart_rate":100,"sleep_balance":95,"sleep_regularity":80},"activity_score":82,"steps":9438,"active_cal":651,"high_s":1920,"med_s":780,"low_s":11340,"sedentary_s":38460,"stress":"normal","stress_s":6300,"recovery_s":4500,"resilience":"strong","spo2":97.1,"bdi":0,"vascular_age":39},
     {"day":"2026-12-17","sleep_s":25080,"bed_s":29700,"eff":84,"deep_s":5100,"rem_s":6900,"light_s":13080,"awake_s":4620,"latency_s":990,"restless":110,"hr_avg":64.9,"hr_low":62,"hrv":17,"breath":14.5,"bed_start":"00:12","bed_end":"08:27","tz":-480,"sleep_score":86,"readiness":90,"temp_dev":-0.2,"temp_trend":-0.12,"rc":{"activity_balance":46,"body_temperature":98,"hrv_balance":87,"previous_day_activity":50,"previous_night":98,"recovery_index":99,"resting_heart_rate":100,"sleep_balance":99,"sleep_regularity":80},"activity_score":80,"steps":5173,"active_cal":270,"high_s":0,"med_s":660,"low_s":16740,"sedentary_s":37620,"stress":"normal","stress_s":900,"recovery_s":4500,"resilience":"strong","spo2":95.3,"bdi":2,"vascular_age":43},
     {"day":"2026-12-18","sleep_s":23940,"bed_s":28770,"eff":83,"deep_s":3480,"rem_s":6210,"light_s":14250,"awake_s":4830,"latency_s":630,"restless":80,"hr_avg":69.6,"hr_low":64,"hrv":15,"breath":14.9,"bed_start":"01:03","bed_end":"09:02","tz":-480,"nap_s":630,"sleep_score":81,"readiness":86,"temp_dev":-0.03,"temp_trend":0,"rc":{"activity_balance":64,"body_temperature":100,"hrv_balance":87,"previous_day_activity":86,"previous_night":85,"recovery_index":100,"resting_heart_rate":83,"sleep_balance":94,"sleep_regularity":83},"activity_score":80,"steps":4690,"active_cal":230,"high_s":0,"med_s":1440,"low_s":9300,"sedentary_s":36480,"stress":"normal","stress_s":6300,"recovery_s":0,"resilience":"strong","spo2":95.3,"bdi":0,"vascular_age":41},
-    {"day":"2026-12-19","sleep_s":32820,"bed_s":41190,"eff":80,"deep_s":5280,"rem_s":8670,"light_s":18870,"awake_s":8370,"latency_s":1410,"restless":160,"hr_avg":70.4,"hr_low":65,"hrv":15,"breath":14.8,"bed_start":"23:15","bed_end":"10:41","tz":-480,"sleep_score":90,"readiness":84,"temp_dev":0.07,"temp_trend":0.01,"rc":{"activity_balance":65,"body_temperature":100,"hrv_balance":87,"previous_day_activity":89,"previous_night":100,"recovery_index":100,"resting_heart_rate":74,"sleep_balance":100,"sleep_regularity":83},"activity_score":77,"steps":5060,"active_cal":352,"high_s":0,"med_s":1860,"low_s":14880,"sedentary_s":19920,"stress":"normal","stress_s":1800,"recovery_s":900,"resilience":"strong","spo2":96.2,"bdi":1,"vascular_age":41}
+    {"day":"2026-12-19","sleep_s":32820,"bed_s":41190,"eff":80,"deep_s":5280,"rem_s":8670,"light_s":18870,"awake_s":8370,"latency_s":1410,"restless":160,"hr_avg":70.4,"hr_low":65,"hrv":15,"breath":14.8,"bed_start":"23:15","bed_end":"10:41","tz":-480,"sleep_score":90,"readiness":84,"temp_dev":0.07,"temp_trend":0.01,"rc":{"activity_balance":65,"body_temperature":100,"hrv_balance":87,"previous_day_activity":89,"previous_night":100,"recovery_index":100,"resting_heart_rate":74,"sleep_balance":100,"sleep_regularity":83},"activity_score":77,"steps":5389,"active_cal":376,"high_s":0,"med_s":1980,"low_s":16020,"sedentary_s":22260,"stress":"normal","stress_s":1800,"recovery_s":900,"resilience":"strong","spo2":96.2,"bdi":1,"vascular_age":41},
+    {"day":"2026-12-20","activity_score":74,"steps":0,"active_cal":0,"high_s":0,"med_s":0,"low_s":0,"sedentary_s":0,"stress":null,"stress_s":0,"recovery_s":0}
   ]
 }

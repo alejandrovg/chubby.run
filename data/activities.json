@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-20T17:15:28.150Z",
+  "fetched_at": "2026-12-21T05:15:29.829Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 2
     },
     "ytd_run_totals": {
-      "count": 20,
-      "distance": 113972,
-      "moving_time": 47559,
-      "elapsed_time": 51057,
+      "count": 21,
+      "distance": 122083,
+      "moving_time": 50706,
+      "elapsed_time": 54204,
       "elevation_gain": 907.2
     },
     "all_run_totals": {
-      "count": 247,
-      "distance": 1702362.1999999995,
-      "moving_time": 722777,
-      "elapsed_time": 715896,
+      "count": 248,
+      "distance": 1710473.2999999996,
+      "moving_time": 725924,
+      "elapsed_time": 719043,
       "elevation_gain": 10444.200000000004
     }
   },
   "aggregates": {
-    "run_count": 20,
-    "total_distance_km": 114,
+    "run_count": 21,
+    "total_distance_km": 122.1,
     "total_elevation_gain_m": 907,
-    "total_moving_time_s": 47559,
+    "total_moving_time_s": 50706,
     "longest_run_km": 10.3,
     "weekly": [
       {
@@ -88,7 +88,7 @@
       },
       {
         "week": "2026-12-14",
-        "distance_km": 8.5
+        "distance_km": 16.6
       }
     ],
     "monthly": [
@@ -118,13 +118,35 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 38.3,
+        "distance_km": 46.4,
         "elevation_gain_m": 282,
-        "avg_pace_min_km": 6.28
+        "avg_pace_min_km": 6.31
       }
     ]
   },
   "activities": [
+    {
+      "id": 21415223817,
+      "name": "Treadmill because it was snowing outside",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-20T22:22:31Z",
+      "start_date_local": "2026-12-20T14:22:31Z",
+      "timezone": "(GMT-08:00) America/Los_Angeles",
+      "distance": 8111.1,
+      "moving_time": 3147,
+      "elapsed_time": 3147,
+      "total_elevation_gain": 0,
+      "average_speed": 2.577,
+      "max_speed": 2.825,
+      "average_heartrate": 149.8,
+      "max_heartrate": 165,
+      "kudos_count": 1,
+      "workout_type": 3,
+      "start_latlng": [],
+      "end_latlng": [],
+      "map": null
+    },
     {
       "id": 21371534429,
       "name": "Treadmill Push // Runna",

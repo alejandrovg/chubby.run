@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-24T14:39:37.643Z",
+  "fetched_at": "2026-12-24T21:44:02.187Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -14,29 +14,29 @@
       "moving_time": 24745,
       "elapsed_time": 26411,
       "elevation_gain": 413,
-      "achievement_count": 2
+      "achievement_count": 6
     },
     "ytd_run_totals": {
-      "count": 21,
-      "distance": 122083,
-      "moving_time": 50706,
-      "elapsed_time": 54204,
-      "elevation_gain": 907.2
+      "count": 22,
+      "distance": 133126,
+      "moving_time": 54781,
+      "elapsed_time": 58286,
+      "elevation_gain": 1112.1999999999998
     },
     "all_run_totals": {
-      "count": 248,
-      "distance": 1710473.2999999996,
-      "moving_time": 725924,
-      "elapsed_time": 719043,
-      "elevation_gain": 10444.200000000004
+      "count": 249,
+      "distance": 1721516.5999999996,
+      "moving_time": 729999,
+      "elapsed_time": 723125,
+      "elevation_gain": 10649.200000000004
     }
   },
   "aggregates": {
-    "run_count": 21,
-    "total_distance_km": 122.1,
-    "total_elevation_gain_m": 907,
-    "total_moving_time_s": 50706,
-    "longest_run_km": 10.3,
+    "run_count": 22,
+    "total_distance_km": 133.1,
+    "total_elevation_gain_m": 1112,
+    "total_moving_time_s": 54781,
+    "longest_run_km": 11,
     "weekly": [
       {
         "week": "2026-06-08",
@@ -89,6 +89,10 @@
       {
         "week": "2026-12-14",
         "distance_km": 16.6
+      },
+      {
+        "week": "2026-12-21",
+        "distance_km": 11
       }
     ],
     "monthly": [
@@ -118,13 +122,43 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 46.4,
-        "elevation_gain_m": 282,
-        "avg_pace_min_km": 6.31
+        "distance_km": 57.4,
+        "elevation_gain_m": 487,
+        "avg_pace_min_km": 6.28
       }
     ]
   },
   "activities": [
+    {
+      "id": 21458438643,
+      "name": "xmas eve 10k",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-24T19:28:54Z",
+      "start_date_local": "2026-12-24T11:28:54Z",
+      "timezone": "(GMT-08:00) America/Los_Angeles",
+      "distance": 11043.3,
+      "moving_time": 4075,
+      "elapsed_time": 4082,
+      "total_elevation_gain": 205,
+      "average_speed": 2.71,
+      "max_speed": 4.6,
+      "average_heartrate": 170.7,
+      "max_heartrate": 187,
+      "kudos_count": 3,
+      "workout_type": null,
+      "start_latlng": [
+        48.550619,
+        -123.162591
+      ],
+      "end_latlng": [
+        48.608011,
+        -123.152104
+      ],
+      "map": {
+        "summary_polyline": "kxigH~rvnVOKg@CM@WEi@Jm@?q@IiANiAIc@BSAYHq@Em@De@Ey@Lm@Ou@NWCa@UOFwBDGCs@K[@o@CSGiAIaB_@M?YB[AaAPQC_@Bc@JgCJ_AREDw@Ck@MkATYAg@Lg@Qg@JUAm@Fy@VcAOcALa@AIEmAAYLU?OJeAIu@Us@m@MQGWEwAHgBAk@B_BEeBFY@e@KmADq@Gi@?i@Gm@Ae@Eu@DaDL{BBKG}@Be@A_DG}ADY?yAIk@Ck@B[?u@Gu@Du@RkALkAFSXc@LOh@UhBERDd@?j@LxACl@Hb@C^Dl@MbBM^KZo@@SBk@MiBBYCi@Gu@Bc@HYCu@JaBA}@Fy@?{@GoAB_@A_@Gg@?_@DiCDqAI}@GiAMaAEo@Ao@@g@Hu@E_CFoBK_CBo@F_@CWH_@@o@EW?a@H{BEU@q@CWAqBEOMG[?iAT]CuAR_Bd@e@DYH[^YDk@?c@RoDZgAV{Aa@g@_@cIgDy@e@_GiCwCeBoAi@yB_@aADiC?gCGmBBe@J}@b@]ZmBhAkChB_Br@}@t@cBjAgCrAcBdAsAtAYHm@z@aAf@CHWRk@l@k@v@OHg@L_@R{@Bs@Ce@H[LSVsAJ]NaAFa@HWRQFe@?i@PIAUJ_@EsA^_@DgA[YAu@QgAq@e@a@K?ICaAeAm@_@u@i@m@u@qAwAc@q@UMwAqBYMYi@QM?MEIi@i@Sq@Y_@aA}@GQU_@AIB?OWk@m@q@c@_@]c@Ug@a@y@e@SUaA]YWSIGFEAEEa@K[O}@?UHo@ISDQLo@Bc@EM@gAAo@Kq@Sq@g@g@Oe@e@e@m@Wm@KYAYKa@O]Qy@Iq@D[Ce@H[IsABWQqB?[Si@OaACk@Qa@QKCIAi@ACMIa@AaA]e@C]M]?w@SQIc@I{B}@i@OW@i@Mk@W_@]IAYDw@`@aDEcBDk@E[MoADk@JgAQcAHGDqCIkANiAf@qEhD]XY`@e@\\MBm@b@e@v@y@j@}@d@a@LWXi@Zs@~@y@|@U`@o@XmCbDkAlBc@rAMHsAxCo@nBy@pBgAdDg@hA[z@WnAKv@Ob@Ov@Kx@WhEWhCAtBMhBAlAJ|CPjBNr@VVlAZL\\NvB"
+      }
+    },
     {
       "id": 21415223817,
       "name": "Treadmill because it was snowing outside",

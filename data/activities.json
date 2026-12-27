@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T05:15:24.663Z",
+  "fetched_at": "2026-12-27T08:34:29.971Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -9,11 +9,11 @@
   },
   "lifetime_stats": {
     "recent_run_totals": {
-      "count": 10,
-      "distance": 69230.1,
-      "moving_time": 28820,
-      "elapsed_time": 30493,
-      "elevation_gain": 618,
+      "count": 8,
+      "distance": 57407.2,
+      "moving_time": 21632,
+      "elapsed_time": 22172,
+      "elevation_gain": 487,
       "achievement_count": 6
     },
     "ytd_run_totals": {

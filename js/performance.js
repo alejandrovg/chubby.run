@@ -112,7 +112,7 @@
     const [s, o] = await Promise.allSettled([json('data/activities.json'), json('data/oura.json')]);
     const strava = s.status === 'fulfilled' ? s.value : null;
     const oura = o.status === 'fulfilled' ? o.value : null;
-    if (!oura) console.warn('[chubby.run] Oura data unavailable — run `npm run sync-oura` on the Mac mini.', o.reason);
+    if (!oura) console.warn('[chubby.run] Oura data unavailable — see README → "Oura data".', o.reason);
     model = M.build(strava, oura);
     model.hasOura = !!(oura && oura.days && oura.days.length);
 
@@ -134,7 +134,11 @@
   // ---------- hero ----------
   function renderHero(oura) {
     const o = since(oura?.fetched_at);
-    $('ouraSynced').textContent = model.hasOura ? o.text : 'not yet — run npm run sync-oura';
+    $('ouraSynced').textContent = model.hasOura ? o.text : 'not yet';
+    if (oura?.synced_by === 'github') { // GitHub's workflow now fetches Oura too (README → Oura data)
+      $('refreshStatus').textContent = 'Re-syncs Strava and Oura, then redeploys (1–2 minutes). Both also refresh on their own every 2 hours.';
+      $('refreshBtn').lastChild.textContent = 'Refresh Strava + Oura';
+    }
     $('ouraDot').classList.toggle('is-stale', o.hours > 36);
     if (!model.hasOura) $('ouraDot').classList.add('is-error');
     const st = since(model.stravaFetchedAt);
@@ -202,7 +206,7 @@
     const wrap = $('vitals');
     const n = model.latestNight;
     if (!model.hasOura || !n) {
-      wrap.replaceChildren(h('div', { class: 'v2-tile' }, h('span', { class: 'v2-k', text: 'Oura' }), h('span', { class: 'v2-tile-v', text: 'No data yet' }), h('span', { class: 'v2-tile-d', text: 'Run npm run sync-oura on the Mac mini.' })));
+      wrap.replaceChildren(h('div', { class: 'v2-tile' }, h('span', { class: 'v2-k', text: 'Oura' }), h('span', { class: 'v2-tile-v', text: 'No data yet' }), h('span', { class: 'v2-tile-d', text: 'Oura hasn’t synced yet — see README → Oura data.' })));
       $('alerts').replaceChildren();
       return;
     }

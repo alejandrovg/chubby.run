@@ -1,13 +1,15 @@
-name: Refresh Strava data
+name: Refresh Strava + Oura data
+# Filename stays refresh-strava.yml: trigger-refresh.php dispatches it by name.
 
 on:
   schedule:
-    - cron: '0 7 * * *' # 07:00 UTC daily
+    - cron: '17 */2 * * *' # every 2 hours (off the hour, when GitHub's scheduler is less busy)
   workflow_dispatch: {}
-  push: # site changes and the Mac's Oura sync (scripts/sync-oura.sh) deploy right away
+  push: # site changes deploy right away
     branches: [main]
     paths:
       - 'data/oura.json'
+      - '.github/oura-token.enc'
       - '*.html'
       - 'js/**'
       - 'css/**'
@@ -24,8 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    env:
+      # Oura runs from GitHub once `npm run oura-authorize` has set it up (README).
+      # Only a yes/no lives here; the key itself is given to the Oura step alone.
+      OURA_READY: ${{ secrets.OURA_TOKEN_KEY != '' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # latest main, not the trigger's commit: a queued run must see the last rotated Oura token
 
       - uses: actions/setup-node@v4
         with:
@@ -34,6 +42,8 @@ jobs:
       - run: npm install
 
       - name: Fetch latest Strava activities
+        id: strava
+        continue-on-error: true # one source being down shouldn't block the other, or the deploy
         env:
           STRAVA_CLIENT_ID: ${{ secrets.STRAVA_CLIENT_ID }}
           STRAVA_CLIENT_SECRET: ${{ secrets.STRAVA_CLIENT_SECRET }}
@@ -41,14 +51,18 @@ jobs:
           STRAVA_REFRESH_TOKEN: ${{ secrets.STRAVA_REFRESH_TOKEN }}
         run: npm run fetch-strava
 
+      - name: Fetch latest Oura data
+        id: oura
+        if: env.OURA_READY == 'true'
+        continue-on-error: true
+        env:
+          OURA_TOKEN_KEY: ${{ secrets.OURA_TOKEN_KEY }}
+          OURA_CLIENT_ID: ${{ secrets.OURA_CLIENT_ID }}
+          OURA_CLIENT_SECRET: ${{ secrets.OURA_CLIENT_SECRET }}
+        run: npm run fetch-oura
+
       - name: Commit updated data
-        run: |
-          git config user.name "chubby-run-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/activities.json
-          git diff --staged --quiet || git commit -m "chore: daily Strava data refresh"
-          git pull --rebase origin main
-          git push
+        run: bash scripts/commit-data.sh # also saves Oura's rotated token, which is single-use
 
       - name: Stamp asset versions
         run: node scripts/stamp-assets.js # js/x.js -> js/x.js?v=<hash>, so cached copies never go stale
@@ -77,3 +91,9 @@ jobs:
             **/package-lock.json
             **/*.md
             **/.github/**
+
+      - name: Report a failed fetch
+        if: steps.strava.outcome == 'failure' || steps.oura.outcome == 'failure'
+        run: |
+          echo "::error::Fetch failed - Strava: ${{ steps.strava.outcome }}, Oura: ${{ steps.oura.outcome || 'skipped' }}. The site was deployed with the data it had."
+          exit 1

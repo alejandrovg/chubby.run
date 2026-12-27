@@ -2,15 +2,16 @@
 // resilience, SpO2, temperature, activity) into a slim data/oura.json that
 // index2.html joins with the Strava data. Zero dependencies.
 //
-// Sign-in is SHARED with the local `oura` MCP server (see OURA_CONNECTOR.md):
-// both read ~/.oura-mcp/credentials.json before every use, refresh only when
-// the access token has expired, and write the new token pair straight back.
-// Oura refresh tokens are single-use, so this must run on the machine that
-// owns that file (the Mac mini) — never in GitHub Actions.
-//
-// Client ID/secret (only needed when a refresh is due) come from the
-// environment, or are reused from the `oura` entry in Claude's desktop config.
+// Two sign-ins, never mixed (Oura refresh tokens are single-use):
+//  - GitHub Actions (OURA_TOKEN_KEY set): GitHub's own Oura app. The token pair
+//    lives encrypted in .github/oura-token.enc (scripts/oura-token-store.js);
+//    client ID/secret come from the OURA_CLIENT_ID / OURA_CLIENT_SECRET secrets.
+//  - On the Mac: SHARED with the local `oura` MCP server (OURA_CONNECTOR.md).
+//    Both read ~/.oura-mcp/credentials.json before every use, refresh only when
+//    the access token has expired, and write the new pair straight back. Client
+//    ID/secret come from the environment or Claude's desktop config.
 import { readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
+import { loadEncrypted, saveEncrypted, TOKEN_FILE } from './oura-token-store.js';
 import { homedir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,8 +32,11 @@ function pacificDay(offsetDays = 0) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
 
-// ---------- shared credentials ----------
+// ---------- credentials ----------
+const CI_KEY = process.env.OURA_TOKEN_KEY; // set only in GitHub Actions
+
 function loadCredentials() {
+  if (CI_KEY) return loadEncrypted(CI_KEY);
   if (!existsSync(CREDENTIALS_FILE)) {
     throw new Error(`No Oura sign-in at ${CREDENTIALS_FILE}. Run the oura-ring-mcp "auth" command first (OURA_CONNECTOR.md §6).`);
   }
@@ -42,6 +46,7 @@ function loadCredentials() {
 }
 
 function saveCredentials(c) {
+  if (CI_KEY) return saveEncrypted(c, CI_KEY); // the workflow commits the rotated file
   const tmp = `${CREDENTIALS_FILE}.tmp-${process.pid}`;
   writeFileSync(tmp, JSON.stringify(c, null, 2), { mode: 0o600 });
   renameSync(tmp, CREDENTIALS_FILE); // atomic: the MCP server never reads a half-written file
@@ -50,7 +55,7 @@ function saveCredentials(c) {
 function oauthClient() {
   let id = process.env.OURA_CLIENT_ID;
   let secret = process.env.OURA_CLIENT_SECRET;
-  if ((!id || !secret) && existsSync(CLAUDE_CONFIG)) {
+  if ((!id || !secret) && !CI_KEY && existsSync(CLAUDE_CONFIG)) {
     try {
       const env = JSON.parse(readFileSync(CLAUDE_CONFIG, 'utf8'))?.mcpServers?.oura?.env ?? {};
       id = id || env.OURA_CLIENT_ID;
@@ -75,7 +80,7 @@ async function refresh(stale) {
     // if the file changed under us, its new token is the one to use.
     const now = loadCredentials();
     if (now.refresh_token !== stale.refresh_token && !isExpired(now)) return now.access_token;
-    throw new Error(`Oura token refresh failed (${res.status}). Re-run the oura-ring-mcp auth command.`);
+    throw new Error(`Oura token refresh failed (${res.status}). ${CI_KEY ? 'Re-run npm run oura-authorize (GitHub sign-in).' : 'Re-run the oura-ring-mcp auth command.'}`);
   }
   const data = await res.json();
   const fresh = {
@@ -85,7 +90,7 @@ async function refresh(stale) {
     expires_at: Date.now() + data.expires_in * 1000,
   };
   saveCredentials(fresh);
-  console.log('[oura] access token refreshed (shared with the MCP server)');
+  console.log(`[oura] access token refreshed (${CI_KEY ? `GitHub sign-in, saved to ${TOKEN_FILE.replace(ROOT + '/', '')}` : 'shared with the MCP server'})`);
   return fresh.access_token;
 }
 
@@ -118,6 +123,12 @@ async function getAll(endpoint, start, end) {
   return out;
 }
 
+// Secondary metrics: a missing scope or a hiccup drops that metric, not the whole sync.
+const optional = (endpoint, start, end) => getAll(endpoint, start, end).catch((err) => {
+  console.warn(`[oura] skipped ${endpoint}: ${err.message.slice(0, 120)}`);
+  return [];
+});
+
 // ---------- slimming ----------
 const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
 const r3 = (v) => (v == null ? null : Math.round(v * 1000) / 1000);
@@ -147,11 +158,11 @@ async function main() {
     getAll('daily_sleep', start, end),
     getAll('daily_readiness', start, end),
     getAll('daily_activity', start, end),
-    getAll('daily_stress', start, end),
-    getAll('daily_resilience', start, end),
-    getAll('daily_spo2', start, end),
-    getAll('daily_cardiovascular_age', start, end),
-    getAll('vO2_max', start, end),
+    optional('daily_stress', start, end),
+    optional('daily_resilience', start, end),
+    optional('daily_spo2', start, end),
+    optional('daily_cardiovascular_age', start, end),
+    optional('vO2_max', start, end),
     getAll('enhanced_tag', start, end).catch(() => []),
     getAll('rest_mode_period', start, end).catch(() => []),
   ]);
@@ -224,6 +235,7 @@ async function main() {
   const payload = {
     fetched_at: new Date().toISOString(),
     source: 'Oura API v2',
+    synced_by: CI_KEY ? 'github' : 'mac', // the dashboard words its sync note from this
     timezone: TZ,
     start,
     end,

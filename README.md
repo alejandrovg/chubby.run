@@ -57,8 +57,8 @@ then exchange the returned `code` for tokens via `POST https://www.strava.com/oa
 
 ## Daily refresh
 
-`.github/workflows/refresh-strava.yml` runs `npm run fetch-strava` every day at
-07:00 UTC and commits the updated `data/activities.json`. To enable it once this
+`.github/workflows/refresh-strava.yml` runs every 2 hours: it fetches Strava (and
+Oura, once set up — see below), commits data that really changed, and deploys. To enable it once this
 repo is pushed to GitHub:
 
 1. Push this repo to GitHub.
@@ -88,12 +88,38 @@ js/perf-charts.js    SVG charts with crosshair tooltips and table views
 js/performance.js    Renders the new sections
 css/index2.css       v2 design layer on top of css/styles.css
 scripts/fetch-oura.js  Pulls Oura API v2 data, writes data/oura.json
-scripts/sync-oura.sh   Fetch + commit + push from a private clone (~/.chubby-run-sync)
+scripts/sync-oura.sh   Mac fallback: fetch + commit + push from a private clone (~/.chubby-run-sync)
+scripts/oura-authorize.js   One-time GitHub sign-in for Oura (see below)
+scripts/oura-token-store.js Encrypted token file used by GitHub (.github/oura-token.enc)
+scripts/commit-data.sh      Workflow commit step (skips fetched_at-only changes)
 ```
 
-Oura refresh tokens are single-use and shared with the local Oura MCP server
-(`~/.oura-mcp/credentials.json`), so the Oura sync runs on the Mac, not in
-GitHub Actions:
+### Oura from GitHub (no Mac needed)
+
+The refresh workflow fetches Oura itself once three repository secrets exist.
+It uses its **own** Oura app, because refresh tokens are single-use and sharing one
+with the Mac's MCP server would break both. The rotating token pair lives in
+`.github/oura-token.enc`, encrypted (AES-256-GCM) with the `OURA_TOKEN_KEY` secret;
+each run commits the rotated file. Old copies in git history are spent tokens.
+
+One-time setup, on the Mac:
+
+1. At https://cloud.ouraring.com/oauth/applications create a new app with redirect
+   URI `http://localhost:3001/callback`.
+2. `npm run oura-authorize` — paste the app's client ID and secret, approve in the
+   browser, then add the three secrets it copies to your clipboard one at a time:
+   `OURA_CLIENT_ID`, `OURA_CLIENT_SECRET`, `OURA_TOKEN_KEY`.
+3. Commit and push `.github/oura-token.enc`. The push starts a run that fetches Oura.
+4. Once a run shows "Fetch latest Oura data" passing, stop the Mac job so only one
+   copy writes `data/oura.json`: `bash scripts/sync-oura.sh --uninstall`.
+
+If a run's Oura step fails with "token refresh failed" (e.g. the Oura app access was
+revoked), run `OURA_TOKEN_KEY=… npm run oura-authorize` again with the same key, or
+without it to make a new key (then update the secret), and push the new file.
+
+### Oura from the Mac (fallback)
+
+The Mac sync shares the MCP server's sign-in (`~/.oura-mcp/credentials.json`):
 
 ```bash
 npm run fetch-oura                    # refresh data/oura.json in this working copy
@@ -102,8 +128,8 @@ bash scripts/sync-oura.sh --install   # run the sync at 09:15 and 21:15 daily (l
 bash scripts/sync-oura.sh --uninstall
 ```
 
-A push that changes `data/oura.json` triggers the refresh workflow, which also
-refreshes Strava and deploys. Log: `~/Library/Logs/chubby-run-oura-sync.log`.
+A push that changes `data/oura.json` triggers the refresh workflow, which deploys.
+Log: `~/Library/Logs/chubby-run-oura-sync.log`.
 Note that `data/oura.json` is served publicly, like `data/activities.json`.
 
 ## Deploying

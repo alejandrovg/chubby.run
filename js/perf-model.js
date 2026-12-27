@@ -239,7 +239,8 @@
     const efficiency = buildEfficiency(acts);
     const race = buildRace(days, weeks, today);
 
-    const latestNight = [...days].reverse().find((d) => d.hrv != null || d.sleepH != null) || null;
+    // A night counts once Oura has scored it: before the ring syncs, a fragment (e.g. 12 min, no HRV) can sit at the end.
+    const latestNight = [...days].reverse().find((d) => d.hrv != null || d.readiness != null) || null;
     const latestLoad = [...days].reverse().find((d) => d.ctl != null) || null;
 
     return {

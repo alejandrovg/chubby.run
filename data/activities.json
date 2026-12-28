@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-27T08:34:29.971Z",
+  "fetched_at": "2026-12-28T17:20:15.115Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 6
     },
     "ytd_run_totals": {
-      "count": 22,
-      "distance": 133126,
-      "moving_time": 54781,
-      "elapsed_time": 58286,
-      "elevation_gain": 1112.1999999999998
+      "count": 23,
+      "distance": 141578,
+      "moving_time": 57938,
+      "elapsed_time": 61476,
+      "elevation_gain": 1256.1999999999998
     },
     "all_run_totals": {
-      "count": 249,
-      "distance": 1721516.5999999996,
-      "moving_time": 729999,
-      "elapsed_time": 723125,
-      "elevation_gain": 10649.200000000004
+      "count": 250,
+      "distance": 1729968.2999999996,
+      "moving_time": 733156,
+      "elapsed_time": 726315,
+      "elevation_gain": 10793.200000000004
     }
   },
   "aggregates": {
-    "run_count": 22,
-    "total_distance_km": 133.1,
-    "total_elevation_gain_m": 1112,
-    "total_moving_time_s": 54781,
+    "run_count": 23,
+    "total_distance_km": 141.6,
+    "total_elevation_gain_m": 1256,
+    "total_moving_time_s": 57938,
     "longest_run_km": 11,
     "weekly": [
       {
@@ -93,6 +93,10 @@
       {
         "week": "2026-12-21",
         "distance_km": 11
+      },
+      {
+        "week": "2026-12-28",
+        "distance_km": 8.5
       }
     ],
     "monthly": [
@@ -122,13 +126,43 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 57.4,
-        "elevation_gain_m": 487,
-        "avg_pace_min_km": 6.28
+        "distance_km": 65.9,
+        "elevation_gain_m": 631,
+        "avg_pace_min_km": 6.27
       }
     ]
   },
   "activities": [
+    {
+      "id": 21498873049,
+      "name": "Tired after 16 hrs of traveling",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-28T15:07:06Z",
+      "start_date_local": "2026-12-28T09:07:06Z",
+      "timezone": "(GMT-06:00) America/Mexico_City",
+      "distance": 8451.7,
+      "moving_time": 3157,
+      "elapsed_time": 3190,
+      "total_elevation_gain": 144,
+      "average_speed": 2.677,
+      "max_speed": 3.68,
+      "average_heartrate": 150.8,
+      "max_heartrate": 181,
+      "kudos_count": 1,
+      "workout_type": null,
+      "start_latlng": [
+        20.650307,
+        -100.344606
+      ],
+      "end_latlng": [
+        20.650156,
+        -100.344659
+      ],
+      "map": {
+        "summary_polyline": "uu`}B~rmcRi@o@GUNI`AG~ACRBXLLN?HKX[^Ol@Q`@UdAE^Ah@H`@Pf@PrADHD`@FzAGvA[lBOd@EV[~@IRKLK?_Ag@kAc@iAEQGuASk@EkAAY@{@Jo@NgAPqDDe@GUA_@BgC[y@AQE}@[w@e@w@iA_@Ua@K_@?yAe@QLCB@L`@P\\Tx@~@JHZLXFhAHdBd@rB\\\\HVLRPPHPB`@ZhAdAj@p@n@~@fBxDp@tBf@fC@nBHv@?^D`@N|@f@`Bb@jBN`@z@jA\\^d@^NNFN@VUv@Kn@IzAB^Pn@@r@AZSz@y@dBW^Sh@I\\Id@Ah@RdAn@tAXVbAf@~@Rz@^v@b@z@r@n@\\`@NVBp@At@Mr@a@`@_@NYJg@FuAMgB?m@D{AP{B@q@h@mCJY\\c@b@G`@FhDdAv@HhBDd@Et@MrA?NBVFj@Rl@Z^Zb@d@VRp@n@jBl@d@B`@LrBJb@CVKCU~@w@^w@PUf@a@p@[PQTa@^gBHaAQy@SyAO}@EgA?gAE[M]OMICYE}@F[P_Aj@_@FyDc@u@OW]U}ARoBN}CVuALc@Ve@Xa@Ba@Zg@NYv@mAt@q@n@aAFSNYTQp@mAPk@NUj@eAXq@|@iD\\y@R[b@eA\\e@J_@`@m@Lg@Ea@UMMC_CtAq@NKKk@L]JWN]@sCnAe@Xa@^[Li@d@iAx@yAzAgAtA]\\sB~AQRuCtAm@Pc@BMGCUB[@eAFo@?u@L_ADkAEYAg@GoAW{AAWk@eC"
+      }
+    },
     {
       "id": 21458438643,
       "name": "xmas eve 10k",

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-29T17:15:31.164Z",
+  "fetched_at": "2026-12-30T11:57:53.112Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -135,7 +135,7 @@
   "activities": [
     {
       "id": 21498873049,
-      "name": "Tired after 16 hrs of traveling",
+      "name": "Tired after traveling for 16hrs",
       "type": "Run",
       "sport_type": "Run",
       "start_date": "2026-12-28T15:07:06Z",

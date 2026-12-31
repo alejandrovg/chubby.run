@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-30T19:38:51.980Z",
+  "fetched_at": "2026-12-31T18:33:47.525Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -17,25 +17,25 @@
       "achievement_count": 6
     },
     "ytd_run_totals": {
-      "count": 23,
-      "distance": 141578,
-      "moving_time": 57938,
-      "elapsed_time": 61476,
-      "elevation_gain": 1256.1999999999998
+      "count": 24,
+      "distance": 146923,
+      "moving_time": 59959,
+      "elapsed_time": 63589,
+      "elevation_gain": 1368.1999999999998
     },
     "all_run_totals": {
-      "count": 250,
-      "distance": 1729968.2999999996,
-      "moving_time": 733156,
-      "elapsed_time": 726315,
-      "elevation_gain": 10793.200000000004
+      "count": 251,
+      "distance": 1735313.3999999997,
+      "moving_time": 735177,
+      "elapsed_time": 728428,
+      "elevation_gain": 10905.200000000004
     }
   },
   "aggregates": {
-    "run_count": 23,
-    "total_distance_km": 141.6,
-    "total_elevation_gain_m": 1256,
-    "total_moving_time_s": 57938,
+    "run_count": 24,
+    "total_distance_km": 146.9,
+    "total_elevation_gain_m": 1368,
+    "total_moving_time_s": 59959,
     "longest_run_km": 11,
     "weekly": [
       {
@@ -96,7 +96,7 @@
       },
       {
         "week": "2026-12-28",
-        "distance_km": 8.5
+        "distance_km": 13.8
       }
     ],
     "monthly": [
@@ -126,13 +126,43 @@
       },
       {
         "month": "2026-12",
-        "distance_km": 65.9,
-        "elevation_gain_m": 631,
-        "avg_pace_min_km": 6.27
+        "distance_km": 71.2,
+        "elevation_gain_m": 743,
+        "avg_pace_min_km": 6.28
       }
     ]
   },
   "activities": [
+    {
+      "id": 21537735316,
+      "name": "Last run of the year",
+      "type": "Run",
+      "sport_type": "Run",
+      "start_date": "2026-12-31T17:32:51Z",
+      "start_date_local": "2026-12-31T11:32:51Z",
+      "timezone": "(GMT-06:00) America/Mexico_City",
+      "distance": 5345.1,
+      "moving_time": 2021,
+      "elapsed_time": 2113,
+      "total_elevation_gain": 112,
+      "average_speed": 2.645,
+      "max_speed": 3.388,
+      "average_heartrate": 160.8,
+      "max_heartrate": 178,
+      "kudos_count": 0,
+      "workout_type": null,
+      "start_latlng": [
+        20.732016,
+        -99.952891
+      ],
+      "end_latlng": [
+        20.731987,
+        -99.953051
+      ],
+      "map": {
+        "summary_polyline": "yop}BbeaaRY[e@q@g@[i@OYCW@]C[GgBs@IQEeE@u@D_@Zu@hAcB\\o@RY\\MJ?~Bd@dAt@l@Jl@FNAZGf@Cf@Hh@Rp@v@v@Xh@Hb@@xAT^Jp@L\\RR`@Cd@Mh@]jBYhACXg@zBo@|BUf@u@MVHTRFJJFjBl@n@Xn@l@V\\c@h@?BDBFCNg@D?LN\\v@X`@hAf@pAx@hBv@BNKZSX?L@BB@DCNs@HIH@|AxA?DMZUXAHB@D@FEJm@JKD?z@Xf@E^@RDVLNNHRVx@@TKRFBLKVFf@BjAD^HfAHTGd@q@Pc@AWWy@Mo@c@[KUCOA[FcAEMKIGAO?GBIHKT@JDLXVTh@t@p@NTZvA?j@CLKRg@f@[DqBEuAKSGKGQQc@uAOYSKWEWAk@Fa@Mg@Wm@e@i@m@]]{B_A{@u@iAg@UYu@}AeAaA}B}@GCEIs@OwDsA{@i@u@Uu@A[HGTU\\?HH@HKBq@GC]CUI{@_@EDAPEDG?EGDMJMCQQ[c@e@cAKWBMAGCEOSS[MAE@Md@aBRi@Fa@ACG?IRq@xC?NHHRHZFz@Aj@Jd@NZTTZNVNL"
+      }
+    },
     {
       "id": 21498873049,
       "name": "Tired after traveling for 16hrs",

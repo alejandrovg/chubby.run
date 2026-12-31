@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-31T18:33:47.525Z",
+  "fetched_at": "2026-12-31T23:41:36.079Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -134,6 +134,36 @@
   },
   "activities": [
     {
+      "id": 21539791839,
+      "name": "Afternoon Walk",
+      "type": "Walk",
+      "sport_type": "Walk",
+      "start_date": "2026-12-31T22:28:40Z",
+      "start_date_local": "2026-12-31T16:28:40Z",
+      "timezone": "(GMT-06:00) America/Mexico_City",
+      "distance": 1213,
+      "moving_time": 1324,
+      "elapsed_time": 2526,
+      "total_elevation_gain": 6,
+      "average_speed": 0.916,
+      "max_speed": 2.371,
+      "average_heartrate": 113.6,
+      "max_heartrate": 131,
+      "kudos_count": 0,
+      "workout_type": null,
+      "start_latlng": [
+        20.737286,
+        -99.94039
+      ],
+      "end_latlng": [
+        20.739702,
+        -99.941391
+      ],
+      "map": {
+        "summary_polyline": "wpq}Bvs~`Rm@TKI?DK?UXg@\\SV?GKJC@GCWHk@Jm@R]NSBGCGKQCDAAE@@@COI@ED?@LEFOO?CL@@HI@DAAG?DACBBD@APA?CAPSD@CLIFM@UFg@KKk@@Ik@A@DC@B?@SLDVBBK?IIG?AK?GFI@EDC?GAC?GMWBJBIA@CB?"
+      }
+    },
+    {
       "id": 21537735316,
       "name": "Last run of the year",
       "type": "Run",
@@ -149,7 +179,7 @@
       "max_speed": 3.388,
       "average_heartrate": 160.8,
       "max_heartrate": 178,
-      "kudos_count": 0,
+      "kudos_count": 2,
       "workout_type": null,
       "start_latlng": [
         20.732016,

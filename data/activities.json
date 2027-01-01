@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-01T05:15:24.070Z",
+  "fetched_at": "2027-01-01T16:22:35.013Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -9,19 +9,19 @@
   },
   "lifetime_stats": {
     "recent_run_totals": {
-      "count": 9,
-      "distance": 65858.9,
-      "moving_time": 24789,
-      "elapsed_time": 25362,
-      "elevation_gain": 631,
+      "count": 10,
+      "distance": 71204,
+      "moving_time": 26810,
+      "elapsed_time": 27475,
+      "elevation_gain": 743,
       "achievement_count": 6
     },
     "ytd_run_totals": {
-      "count": 24,
-      "distance": 146923,
-      "moving_time": 59959,
-      "elapsed_time": 63589,
-      "elevation_gain": 1368.1999999999998
+      "count": 0,
+      "distance": 0,
+      "moving_time": 0,
+      "elapsed_time": 0,
+      "elevation_gain": 0
     },
     "all_run_totals": {
       "count": 251,
@@ -149,7 +149,7 @@
       "max_speed": 2.371,
       "average_heartrate": 113.6,
       "max_heartrate": 131,
-      "kudos_count": 1,
+      "kudos_count": 2,
       "workout_type": null,
       "start_latlng": [
         20.737286,
@@ -179,7 +179,7 @@
       "max_speed": 3.388,
       "average_heartrate": 160.8,
       "max_heartrate": 178,
-      "kudos_count": 2,
+      "kudos_count": 3,
       "workout_type": null,
       "start_latlng": [
         20.732016,

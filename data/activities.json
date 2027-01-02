@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2027-01-02T15:24:53.868Z",
+  "fetched_at": "2027-01-02T20:49:02.455Z",
   "training_window_start": "2026-01-01T00:00:00Z",
   "goal_race_date": "2027-04-25",
   "athlete": {
@@ -179,7 +179,7 @@
       "max_speed": 3.388,
       "average_heartrate": 160.8,
       "max_heartrate": 178,
-      "kudos_count": 3,
+      "kudos_count": 4,
       "workout_type": null,
       "start_latlng": [
         20.732016,

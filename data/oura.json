@@ -1,10 +1,10 @@
 {
-  "fetched_at": "2027-01-02T05:15:24.805Z",
+  "fetched_at": "2027-01-02T15:24:55.705Z",
   "source": "Oura API v2",
   "synced_by": "github",
   "timezone": "America/Los_Angeles",
   "start": "2025-11-01",
-  "end": "2027-01-02",
+  "end": "2027-01-03",
   "tags": [
     {
       "day": "2026-01-31",
